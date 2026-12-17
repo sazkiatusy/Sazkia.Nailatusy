@@ -1,0 +1,2374 @@
+
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PORTFOLIO — Sazkia Nailatusy</title>
+
+  <!-- Google Fonts: Syne (Bold Display) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Syne"', 'sans-serif'],
+          },
+          colors: {
+            lavenderBase: '#FCFBFF',
+            plumInk: '#221C35',
+            mutedPlum: '#5E5773',
+            softPurple: '#6E56CF',
+            deepPlum: '#533EB2',
+            peachCoral: '#EA825C',
+            skyPeriwinkle: '#5B8DEF',
+          },
+          boxShadow: {
+            soft: '0 10px 35px -10px rgba(34, 28, 53, 0.06)',
+            card: '0 14px 40px -12px rgba(110, 86, 207, 0.10)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root,
+    html[data-theme="light"] {
+      --bg-canvas: #FCFBFF;
+      --surface-card: rgba(255, 255, 255, 0.95);
+      --text-primary: #221C35;
+      --text-secondary: #5E5773;
+      --border-subtle: #DDD4F8;
+      --glow-1: rgba(226, 214, 255, 0.72);
+      --glow-2: rgba(255, 224, 208, 0.72);
+      --glow-3: rgba(218, 232, 255, 0.68);
+    }
+
+    html.dark,
+    html[data-theme="dark"] {
+      --bg-canvas: #0E0C1A;
+      --surface-card: rgba(24, 20, 42, 0.94);
+      --text-primary: #F5F2FF;
+      --text-secondary: #C5BEDD;
+      --border-subtle: #312954;
+      --glow-1: rgba(110, 86, 207, 0.28);
+      --glow-2: rgba(234, 130, 92, 0.16);
+      --glow-3: rgba(91, 141, 239, 0.18);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.35s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Mesh Background */
+    .ambient-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 14% 18%, var(--glow-1) 0%, transparent 46%),
+        radial-gradient(circle at 86% 20%, var(--glow-2) 0%, transparent 46%),
+        radial-gradient(circle at 52% 78%, var(--glow-3) 0%, transparent 50%);
+      transition: background 0.45s ease;
+    }
+
+    /* Floating Capsule Navigation Bar */
+    .nav-capsule {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #E5DDFB;
+      box-shadow: 0 8px 24px -8px rgba(34, 28, 53, 0.08);
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    html.dark .nav-capsule {
+      background: rgba(26, 22, 45, 0.92);
+      border: 1px solid #352D5B;
+      box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.55);
+    }
+
+    .nav-item-link {
+      position: relative;
+      color: #5E5773;
+      transition: color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .nav-item-link:hover,
+    .nav-item-link:focus-visible,
+    .nav-item-link.is-active {
+      color: #221C35;
+      background-color: #F3EFFD;
+    }
+
+    html.dark .nav-item-link {
+      color: #BEB6DA;
+    }
+
+    html.dark .nav-item-link:hover,
+    html.dark .nav-item-link:focus-visible,
+    html.dark .nav-item-link.is-active {
+      color: #FFFFFF;
+      background-color: #2D264D;
+    }
+
+    /* Segmented ID / EN Pill Switcher with Smooth Sliding Thumb */
+    .lang-segmented {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 3px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #E3DAF9;
+      box-shadow: 0 6px 18px -6px rgba(34, 28, 53, 0.08);
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    html.dark .lang-segmented {
+      background: #1C1830;
+      border: 1px solid #342C58;
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.5);
+    }
+
+    .lang-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      height: calc(100% - 6px);
+      border-radius: 9999px;
+      background: #221C35;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    html.dark .lang-thumb {
+      background: #735CE0;
+    }
+
+    .lang-segmented[data-active-lang="en"] .lang-thumb {
+      transform: translateX(100%);
+    }
+
+    .lang-option-btn {
+      position: relative;
+      z-index: 1;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      border-radius: 9999px;
+      color: #4E4764;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: color 0.24s ease;
+      line-height: 1.2;
+    }
+
+    html.dark .lang-option-btn {
+      color: #B8B0D4;
+    }
+
+    .lang-option-btn[aria-pressed="true"] {
+      color: #FFFFFF;
+    }
+
+    /* Circular Theme Toggle Button */
+    .theme-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #E3DAF9;
+      color: #221C35;
+      box-shadow: 0 6px 18px -6px rgba(34, 28, 53, 0.08);
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, border-color 0.3s ease, color 0.25s ease;
+    }
+
+    .theme-circle-btn:hover {
+      transform: translateY(-1px) scale(1.04);
+      border-color: #6E56CF;
+    }
+
+    .theme-circle-btn:active {
+      transform: scale(0.95);
+    }
+
+    html.dark .theme-circle-btn {
+      background: #231D3C;
+      border: 1px solid #3A3163;
+      color: #F6C869;
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Role Pill Below Hero Display Heading */
+    .hero-role-pill {
+      background: #FFFFFF;
+      border: 1.5px solid #DDD4F8;
+      box-shadow: 0 10px 26px rgba(110, 86, 207, 0.10);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .hero-role-pill:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px rgba(110, 86, 207, 0.16);
+    }
+
+    html.dark .hero-role-pill {
+      background: #1D1833;
+      border: 1.5px solid #382F5E;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    /* Deep Purple Aurora Iridescent Shimmer Effect */
+    @keyframes nameDrift {
+      0%, 100% {
+        transform: translateY(0px) translateX(0px);
+      }
+      50% {
+        transform: translateY(-3px) translateX(2px);
+      }
+    }
+
+    @keyframes auroraShimmerSweep {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .aurora-deep-purple {
+      display: inline-block;
+      background: linear-gradient(
+        115deg,
+        #2B1454 0%,
+        #4A1D96 22%,
+        #7C3AED 38%,
+        #C084FC 48%,
+        #38BDF8 54%,
+        #A855F7 64%,
+        #3B1578 82%,
+        #2B1454 100%
+      );
+      background-size: 260% 260%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(109, 40, 217, 0.24));
+      animation: auroraShimmerSweep 6s ease-in-out infinite;
+    }
+
+    html.dark .aurora-deep-purple {
+      background: linear-gradient(
+        115deg,
+        #581C87 0%,
+        #7E22CE 22%,
+        #A855F7 38%,
+        #E9D5FF 48%,
+        #67E8F9 54%,
+        #C084FC 64%,
+        #6B21A8 82%,
+        #581C87 100%
+      );
+      background-size: 260% 260%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 22px rgba(168, 85, 247, 0.36));
+      animation: auroraShimmerSweep 6s ease-in-out infinite;
+    }
+
+    .name-kinetic-shimmer {
+      animation: nameDrift 4.8s ease-in-out infinite, auroraShimmerSweep 6s ease-in-out infinite;
+    }
+
+    /* Avatar Gradient Ring & Sparkles */
+    .avatar-ring {
+      background: linear-gradient(135deg, #C7B9F8 0%, #FFD6C4 52%, #BFD6FF 100%);
+      padding: 6px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .avatar-ring:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -12px rgba(110, 86, 207, 0.24);
+    }
+
+    html.dark .avatar-ring {
+      background: linear-gradient(135deg, #8A72EB 0%, #EA825C 52%, #5B8DEF 100%);
+    }
+
+    @keyframes floatSparkle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(6deg); }
+    }
+
+    .sparkle-float {
+      animation: floatSparkle 5s ease-in-out infinite;
+    }
+
+    .sparkle-float-delayed {
+      animation: floatSparkle 6s ease-in-out 1.4s infinite;
+    }
+
+    /* Card & Skill Tile Hover Lift */
+    .surface-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .surface-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -12px rgba(110, 86, 207, 0.15);
+    }
+
+    .tool-card-item {
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease;
+    }
+
+    .tool-card-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 28px -10px rgba(110, 86, 207, 0.22);
+    }
+
+    /* Karya Folder Cards */
+    .folder-card {
+      position: relative;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease;
+    }
+
+    .folder-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 44px -12px rgba(110, 86, 207, 0.22);
+    }
+
+    .folder-card .peek-left {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-8deg) translateY(8px);
+    }
+
+    .folder-card .peek-center {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(2px);
+    }
+
+    .folder-card .peek-right {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(8deg) translateY(8px);
+    }
+
+    .folder-card:hover .peek-left {
+      transform: rotate(-13deg) translate(-5px, -5px);
+    }
+
+    .folder-card:hover .peek-center {
+      transform: translateY(-8px) scale(1.03);
+    }
+
+    .folder-card:hover .peek-right {
+      transform: rotate(13deg) translate(5px, -5px);
+    }
+
+    .folder-flap-lavender {
+      background: linear-gradient(135deg, #987EE8 0%, #6E56CF 100%);
+    }
+
+    .folder-flap-peach {
+      background: linear-gradient(135deg, #F5A382 0%, #EA825C 100%);
+    }
+
+    .folder-flap-periwinkle {
+      background: linear-gradient(135deg, #87B0F5 0%, #5B8DEF 100%);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .cv-bullet-list {
+      list-style-type: disc;
+      list-style-position: outside;
+      padding-left: 1.5rem;
+      margin-left: 0.25rem;
+    }
+
+    .cv-bullet-list > li + li {
+      margin-top: 0.5rem;
+    }
+
+    /* Diagonal Stacked Motion Showcase for Proof of Work */
+    @keyframes diagonalFloatBack {
+      0%, 100% {
+        transform: translate3d(-34px, -18px, 0) rotate(-6.5deg);
+      }
+      50% {
+        transform: translate3d(-42px, -26px, 0) rotate(-8deg);
+      }
+    }
+
+    @keyframes diagonalFloatFront {
+      0%, 100% {
+        transform: translate3d(34px, 24px, 0) rotate(3.2deg);
+      }
+      50% {
+        transform: translate3d(42px, 16px, 0) rotate(4.5deg);
+      }
+    }
+
+    .diag-stack-stage {
+      position: relative;
+      min-height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .diag-doc-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1.5px solid #DDD4F8;
+      box-shadow: 0 24px 50px -14px rgba(34, 28, 53, 0.18), 0 0 0 1px rgba(110, 86, 207, 0.08);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, opacity 0.35s ease, border-color 0.3s ease;
+      cursor: pointer;
+    }
+
+    html.dark .diag-doc-card {
+      background: #1A162E;
+      border-color: #382E5E;
+      box-shadow: 0 28px 56px -14px rgba(0, 0, 0, 0.65);
+    }
+
+    .diag-slot-back {
+      position: absolute;
+      width: min(360px, 78%);
+      z-index: 10;
+      opacity: 0.92;
+      animation: diagonalFloatBack 6.2s ease-in-out infinite;
+    }
+
+    .diag-slot-back:hover {
+      opacity: 1;
+      z-index: 25;
+      transform: translate3d(-46px, -30px, 0) rotate(-4deg) scale(1.03);
+      box-shadow: 0 32px 64px -14px rgba(110, 86, 207, 0.28);
+    }
+
+    .diag-slot-front {
+      position: relative;
+      width: min(380px, 82%);
+      z-index: 20;
+      animation: diagonalFloatFront 5.8s ease-in-out infinite;
+    }
+
+    .diag-slot-front:hover {
+      z-index: 30;
+      transform: translate3d(38px, 14px, 0) rotate(1.5deg) scale(1.03);
+      box-shadow: 0 34px 68px -14px rgba(234, 130, 92, 0.26);
+    }
+
+    .diag-doc-inner {
+      pointer-events: none;
+    }
+
+    /* 13-Item Diagonal Scattered Collage Layout for PR */
+    .pr-collage-wall {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 1.5rem 1.25rem;
+      padding: 1.25rem 0.5rem 2rem;
+    }
+
+    .pr-collage-tile {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1.5px solid #FFD6C4;
+      box-shadow: 0 18px 36px -12px rgba(34, 28, 53, 0.16), 0 0 0 1px rgba(234, 130, 92, 0.10);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s ease, z-index 0.1s;
+      cursor: pointer;
+    }
+
+    html.dark .pr-collage-tile {
+      background: #1A162E;
+      border-color: #4A3134;
+      box-shadow: 0 22px 44px -12px rgba(0, 0, 0, 0.62);
+    }
+
+    .pr-collage-tile:nth-child(4n+1) {
+      transform: rotate(-3.2deg) translateY(4px);
+    }
+    .pr-collage-tile:nth-child(4n+2) {
+      transform: rotate(2.6deg) translateY(-6px);
+    }
+    .pr-collage-tile:nth-child(4n+3) {
+      transform: rotate(-2.1deg) translateY(8px);
+    }
+    .pr-collage-tile:nth-child(4n+4) {
+      transform: rotate(3.4deg) translateY(-4px);
+    }
+
+    .pr-collage-tile:hover,
+    .pr-collage-tile.is-focused {
+      transform: rotate(0deg) translateY(-10px) scale(1.06);
+      z-index: 30;
+      border-color: #EA825C;
+      box-shadow: 0 28px 56px -12px rgba(234, 130, 92, 0.32);
+    }
+
+    @media (max-width: 640px) {
+      .diag-stack-stage {
+        min-height: 410px;
+        padding: 1.25rem 0.5rem;
+      }
+      .diag-slot-back {
+        width: 74%;
+        animation: none;
+        transform: translate3d(-22px, -22px, 0) rotate(-5.5deg);
+      }
+      .diag-slot-front {
+        width: 78%;
+        animation: none;
+        transform: translate3d(22px, 34px, 0) rotate(3deg);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#6E56CF]/20 selection:text-[#6E56CF]">
+  <!-- Ambient Radial Mesh -->
+  <div class="ambient-mesh" aria-hidden="true"></div>
+
+  <!-- 1. TOP NAVIGATION BAR -->
+  <header id="top" class="sticky top-0 z-50 w-full backdrop-blur-md bg-[#FCFBFF]/80 dark:bg-[#0E0C1A]/85 border-b border-[#E8E0FC]/70 dark:border-[#241E3E] transition-colors">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-3.5 flex items-center justify-between gap-3">
+      <!-- Left: SN Badge + Sazkia Nailatusy -->
+      <a href="#top" onclick="if (currentCategory) showMainView();" class="inline-flex items-center gap-2.5 sm:gap-3 shrink-0 group">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#6E56CF] text-white font-display font-extrabold text-xs sm:text-sm flex items-center justify-center shadow-sm group-hover:bg-[#533EB2] transition-colors">
+          SN
+        </span>
+        <span class="font-bold text-sm sm:text-base tracking-tight text-[#221C35] dark:text-[#F5F2FF]">
+          Sazkia Nailatusy
+        </span>
+      </a>
+
+      <!-- Center: Floating Capsule Navigation -->
+      <nav aria-label="Main Navigation" class="nav-capsule hidden md:flex items-center gap-1 px-2 py-1.5 rounded-full">
+        <a href="#profil" data-nav="profil" onclick="navigateSection('profil')" class="nav-item-link px-4 py-1.5 rounded-full text-sm font-semibold" data-i18n="nav_profil">
+          Profil
+        </a>
+        <a href="#pengalaman" data-nav="pengalaman" onclick="navigateSection('pengalaman')" class="nav-item-link px-4 py-1.5 rounded-full text-sm font-semibold" data-i18n="nav_pengalaman">
+          Pengalaman
+        </a>
+        <a href="#karya" data-nav="karya" onclick="navigateSection('karya')" class="nav-item-link px-4 py-1.5 rounded-full text-sm font-semibold" data-i18n="nav_karya">
+          Karya
+        </a>
+        <a href="#kontak" data-nav="kontak" onclick="navigateSection('kontak')" class="nav-item-link px-4 py-1.5 rounded-full text-sm font-semibold" data-i18n="nav_kontak">
+          Kontak
+        </a>
+      </nav>
+
+      <!-- Right: Segmented ID / EN Switcher + Light / Dark Theme Toggle -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div id="lang-switcher" data-active-lang="id" role="group" aria-label="Language Selector" class="lang-segmented">
+          <span class="lang-thumb" aria-hidden="true"></span>
+          <button id="btn-lang-id" type="button" aria-pressed="true" class="lang-option-btn">
+            ID
+          </button>
+          <button id="btn-lang-en" type="button" aria-pressed="false" class="lang-option-btn">
+            EN
+          </button>
+        </div>
+
+        <button id="btn-theme-toggle" type="button" aria-label="Toggle Light and Dark Mode" aria-pressed="false" class="theme-circle-btn">
+          <!-- Moon Icon (Light Mode) -->
+          <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <!-- Sun Icon (Dark Mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path stroke-linecap="round" d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Capsule Nav Row -->
+    <div class="md:hidden px-5 pb-3 flex justify-center">
+      <nav aria-label="Mobile Navigation" class="nav-capsule inline-flex items-center gap-1 px-2 py-1 rounded-full max-w-full overflow-x-auto no-scrollbar">
+        <a href="#profil" data-nav="profil" onclick="navigateSection('profil')" class="nav-item-link px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap" data-i18n="nav_profil">
+          Profil
+        </a>
+        <a href="#pengalaman" data-nav="pengalaman" onclick="navigateSection('pengalaman')" class="nav-item-link px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap" data-i18n="nav_pengalaman">
+          Pengalaman
+        </a>
+        <a href="#karya" data-nav="karya" onclick="navigateSection('karya')" class="nav-item-link px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap" data-i18n="nav_karya">
+          Karya
+        </a>
+        <a href="#kontak" data-nav="kontak" onclick="navigateSection('kontak')" class="nav-item-link px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap" data-i18n="nav_kontak">
+          Kontak
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN PORTFOLIO VIEW -->
+  <main id="main-portfolio-view" class="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 pt-8 sm:pt-12 pb-20 space-y-14 sm:space-y-16">
+    <!-- 2. HERO SECTION -->
+    <section class="relative pt-2 pb-4 sm:py-6 select-none">
+      <div class="flex flex-col items-center justify-center my-2 gap-4 sm:gap-5">
+        <h1 id="hero-display-word" class="aurora-deep-purple font-display font-extrabold tracking-tight leading-none text-4xl sm:text-6xl md:text-7xl text-center uppercase">
+          PORTFOLIO
+        </h1>
+
+        <div class="hero-role-pill px-5 sm:px-7 py-2 sm:py-2.5 rounded-full max-w-[95vw]">
+          <p id="hero-role-text" class="text-xs sm:text-sm md:text-base font-extrabold tracking-tight text-[#6E56CF] dark:text-[#C0B0FF] text-center" data-i18n="hero_role">
+            Spesialis Administrasi Manajemen Organisasi &amp; Publikasi
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL DIRI (ABOUT ME) & UNJ EDUCATION BLOCK -->
+    <section id="profil" class="scroll-mt-28">
+      <div class="surface-card rounded-[32px] p-6 sm:p-8 lg:p-10 shadow-soft">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Column: Pastel Circular Avatar Frame -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-64 h-64 sm:w-72 sm:h-72">
+              <svg class="sparkle-float absolute -top-4 -right-3 w-12 h-12 z-20 drop-shadow-sm" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M32 2C33.5 20 44 30.5 62 32C44 33.5 33.5 44 32 62C30.5 44 20 33.5 2 32C20 30.5 30.5 20 32 2Z" fill="url(#sparkleGrad1)" stroke="#221C35" stroke-width="1.5" />
+                <defs>
+                  <linearGradient id="sparkleGrad1" x1="2" y1="2" x2="62" y2="62" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#D7CBFA" />
+                    <stop offset="1" stop-color="#6E56CF" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <svg class="sparkle-float-delayed absolute -bottom-3 -left-4 w-11 h-11 z-20 drop-shadow-sm" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M32 4C33.5 20 44 30.5 60 32C44 33.5 33.5 44 32 60C30.5 44 20 33.5 4 32C20 30.5 30.5 20 32 4Z" fill="url(#sparkleGrad2)" stroke="#221C35" stroke-width="1.5" />
+                <defs>
+                  <linearGradient id="sparkleGrad2" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FFD2BE" />
+                    <stop offset="1" stop-color="#EA825C" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <div class="avatar-ring w-full h-full rounded-full shadow-card relative group overflow-hidden">
+                <div class="w-full h-full rounded-full bg-[#F3EFFD] dark:bg-[#221D3A] overflow-hidden relative flex items-center justify-center">
+                  <img id="profile-photo-img" src="foto-profil.png" alt="Sazkia Nailatusy" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('profile-illustrated-svg').classList.remove('hidden');" />
+                  <svg id="profile-illustrated-svg" viewBox="0 0 320 320" class="hidden w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Profil Sazkia Nailatusy">
+                    <defs>
+                      <linearGradient id="bgSky" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#EFE9FD" />
+                        <stop offset="55%" stop-color="#FFF5F0" />
+                        <stop offset="100%" stop-color="#E8F0FF" />
+                      </linearGradient>
+                      <linearGradient id="hijabGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#7C65D6" />
+                        <stop offset="100%" stop-color="#533EB2" />
+                      </linearGradient>
+                      <linearGradient id="blazerGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#FFFDFB" />
+                        <stop offset="100%" stop-color="#F5EEF8" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="320" height="320" fill="url(#bgSky)" />
+                    <path d="M35 230 C20 190, 55 160, 75 195 C60 215, 50 225, 35 230 Z" fill="#D7CBFA" opacity="0.75" />
+                    <path d="M285 215 C300 175, 265 145, 245 180 C260 200, 270 210, 285 215 Z" fill="#FFD9C8" opacity="0.8" />
+                    <circle cx="255" cy="78" r="18" fill="#D8E6FF" opacity="0.7" />
+                    <path d="M62 320 C68 255, 108 232, 160 232 C212 232, 252 255, 258 320 Z" fill="url(#blazerGrad)" stroke="#221C35" stroke-width="2" />
+                    <path d="M126 236 L160 278 L194 236 Z" fill="#E4DCFB" />
+                    <path d="M122 236 L154 295 L136 320 L105 252 Z" fill="#FAF7FD" stroke="#221C35" stroke-width="1.5" />
+                    <path d="M198 236 L166 295 L184 320 L215 252 Z" fill="#FAF7FD" stroke="#221C35" stroke-width="1.5" />
+                    <path d="M96 145 C96 88, 224 88, 224 145 C224 198, 214 246, 160 264 C106 246, 96 198, 96 145 Z" fill="url(#hijabGrad)" stroke="#221C35" stroke-width="2" />
+                    <path d="M104 185 C128 212, 192 212, 216 185 C208 232, 185 258, 160 265 C135 258, 112 232, 104 185 Z" fill="#634CC2" stroke="#221C35" stroke-width="1.5" />
+                    <path d="M118 142 C118 108, 202 108, 202 142 C202 178, 184 202, 160 202 C136 202, 118 178, 118 142 Z" fill="#FDE2CE" stroke="#221C35" stroke-width="1.8" />
+                    <ellipse cx="135" cy="164" rx="9" ry="5" fill="#F29B7E" opacity="0.45" />
+                    <ellipse cx="185" cy="164" rx="9" ry="5" fill="#F29B7E" opacity="0.45" />
+                    <path d="M131 136 Q141 131 150 136" fill="none" stroke="#221C35" stroke-width="2.2" stroke-linecap="round" />
+                    <path d="M170 136 Q179 131 189 136" fill="none" stroke="#221C35" stroke-width="2.2" stroke-linecap="round" />
+                    <circle cx="141" cy="148" r="4.2" fill="#221C35" />
+                    <circle cx="142.5" cy="146.5" r="1.4" fill="#FFFFFF" />
+                    <circle cx="179" cy="148" r="4.2" fill="#221C35" />
+                    <circle cx="180.5" cy="146.5" r="1.4" fill="#FFFFFF" />
+                    <path d="M160 151 Q157 160 161 162" fill="none" stroke="#C98A6B" stroke-width="1.8" stroke-linecap="round" />
+                    <path d="M149 173 Q160 183 171 173" fill="none" stroke="#221C35" stroke-width="2.3" stroke-linecap="round" />
+                    <circle cx="160" cy="212" r="4" fill="#EA825C" stroke="#FFFFFF" stroke-width="1.5" />
+                  </svg>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Eyebrow, Kinetic Name, Justified Bio & UNJ Education Card -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#EA825C]"></span>
+              <span class="text-xs font-extrabold tracking-widest uppercase text-[#EA825C]" data-i18n="about_eyebrow">
+                PROFIL DIRI
+              </span>
+            </div>
+
+            <div>
+              <h2 class="aurora-deep-purple name-kinetic-shimmer font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight">
+                Sazkia Nailatusy
+              </h2>
+            </div>
+
+            <p id="about-bio-text" class="text-sm sm:text-base text-[#5E5773] dark:text-[#C5BEDD] leading-relaxed text-justify" style="text-align: justify;" data-i18n="about_bio">
+              Mahasiswi Manajemen Pendidikan di Universitas Negeri Jakarta dengan minat pada Manajemen Perkantoran, Manajemen Organisasi, dan Manajemen Sumber Daya Manusia. Berpengalaman mengoordinasikan dan memimpin program organisasi, menyusun perjanjian kerja sama (MoU), mengelola administrasi dan dokumen, merancang susunan acara, serta menangani dokumentasi dan publikasi kegiatan.
+            </p>
+
+            <!-- UNJ Education Card (Direct Flow, No Bullet Points Below) -->
+            <div class="pt-1">
+              <div class="surface-card flex flex-col sm:flex-row sm:items-center gap-4 p-4 sm:px-5 sm:py-4 rounded-3xl shadow-soft">
+                <div class="w-24 h-24 rounded-2xl bg-white border border-[#005C63]/20 flex items-center justify-center shrink-0 p-1.5 shadow-sm relative overflow-hidden">
+                  <img id="unj-logo-img" src="logo-unj.png" alt="Logo Universitas Negeri Jakarta" class="w-full h-full object-contain rounded-xl" onerror="this.classList.add('hidden'); document.getElementById('unj-logo-svg').classList.remove('hidden');" />
+                  <svg id="unj-logo-svg" viewBox="0 0 200 225" class="hidden w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lambang Universitas Negeri Jakarta">
+                    <defs>
+                      <path id="unjLowerArc" d="M 34 122 A 66 64 0 0 0 166 122" fill="none" />
+                    </defs>
+                    <path
+                      d="M 100 8
+                         C 113 8, 121 18, 133 19
+                         C 145 20, 155 12, 165 21
+                         C 175 30, 170 43, 177 54
+                         C 184 65, 194 71, 191 84
+                         C 188 97, 177 103, 177 116
+                         C 177 129, 187 137, 182 150
+                         C 177 163, 164 165, 156 176
+                         C 148 187, 149 199, 135 202
+                         C 122 205, 112 196, 100 196
+                         C 88 196, 78 205, 65 202
+                         C 51 199, 52 187, 44 176
+                         C 36 165, 23 163, 18 150
+                         C 13 137, 23 129, 23 116
+                         C 23 103, 12 97, 9 84
+                         C 6 71, 16 65, 23 54
+                         C 30 43, 25 30, 35 21
+                         C 45 12, 55 20, 67 19
+                         C 79 18, 87 8, 100 8 Z"
+                      fill="#F7D618"
+                      stroke="#005C63"
+                      stroke-width="7"
+                      stroke-linejoin="round"
+                    />
+                    <g fill="#005C63">
+                      <path d="M 88 112 C 62 103, 44 82, 36 56 C 55 70, 74 87, 89 105 Z" />
+                      <path d="M 87 118 C 57 114, 37 98, 28 76 C 48 86, 69 99, 88 111 Z" />
+                      <path d="M 86 124 C 55 125, 35 114, 26 96 C 47 103, 68 111, 87 119 Z" />
+                      <path d="M 86 130 C 57 135, 38 129, 30 116 C 50 119, 69 122, 87 126 Z" />
+                      <path d="M 88 136 C 62 144, 46 143, 39 134 C 56 133, 72 133, 88 132 Z" />
+                      <path d="M 112 112 C 138 103, 156 82, 164 56 C 145 70, 126 87, 111 105 Z" />
+                      <path d="M 113 118 C 143 114, 163 98, 172 76 C 152 86, 131 99, 112 111 Z" />
+                      <path d="M 114 124 C 145 125, 165 114, 174 96 C 153 103, 132 111, 113 119 Z" />
+                      <path d="M 114 130 C 143 135, 162 129, 170 116 C 150 119, 131 122, 113 126 Z" />
+                      <path d="M 112 136 C 138 144, 154 143, 161 134 C 144 133, 128 133, 112 132 Z" />
+                    </g>
+                    <g>
+                      <path d="M 70 119 L 130 119 L 126 129 L 111 129 L 111 156 L 89 156 L 89 129 L 74 129 Z" fill="#005C63" />
+                      <line x1="76" y1="122.5" x2="124" y2="122.5" stroke="#F7D618" stroke-width="2.2" />
+                      <path d="M 89 132 L 111 132 L 106 153 L 94 153 Z" fill="#F7D618" stroke="#005C63" stroke-width="1.6" />
+                      <circle cx="100" cy="141" r="3" fill="#005C63" />
+                      <line x1="100" y1="144" x2="100" y2="152.5" stroke="#005C63" stroke-width="1.8" />
+                      <rect x="93.5" y="55" width="13" height="64" fill="#005C63" />
+                      <rect x="98.2" y="59" width="3.5" height="56" fill="#F7D618" opacity="0.45" />
+                      <path d="M 85 52 L 115 52 L 111 58 L 89 58 Z" fill="#005C63" />
+                      <path d="M 83 47 L 117 47 L 115 52 L 85 52 Z" fill="#005C63" />
+                      <path d="M 100 15 C 107 26, 110 36, 105 47 C 101 43, 99 39, 98 36 C 95 40, 94 44, 96 47 C 89 37, 92 25, 100 15 Z" fill="#D62828" stroke="#005C63" stroke-width="1.5" stroke-linejoin="round" />
+                      <path d="M 100 24 C 103 31, 103 38, 100 44 C 98 40, 98 34, 100 24 Z" fill="#F7D618" />
+                    </g>
+                    <text fill="#005C63" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="10.2" font-weight="800" letter-spacing="1.2">
+                      <textPath href="#unjLowerArc" startOffset="50%" text-anchor="middle">
+                        UNIVERSITAS NEGERI JAKARTA
+                      </textPath>
+                    </text>
+                    <text x="100" y="220" text-anchor="middle" fill="#005C63" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" font-size="16">
+                      Intelligentia ~ Dignitas
+                    </text>
+                  </svg>
+                </div>
+
+                <div class="space-y-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-extrabold text-sm sm:text-base text-[#221C35] dark:text-[#F5F2FF]" data-i18n="edu_uni">Universitas Negeri Jakarta</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#F3EFFD] dark:bg-[#2B2447] text-[#6E56CF] dark:text-[#C5B6FF] text-[11px] font-extrabold" data-i18n="edu_gpa">IPK 3,89/4,00</span>
+                  </div>
+                  <p class="text-xs sm:text-sm font-medium text-[#5E5773] dark:text-[#C5BEDD]" data-i18n="edu_detail">
+                    S1 Manajemen Pendidikan, Fakultas Ilmu Pendidikan • Sep 2024 – Sekarang
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HARD SKILL & TOOLS + INTEREST + SOFT SKILLS SECTION -->
+    <section class="space-y-8">
+      <div class="surface-card rounded-3xl p-6 sm:p-8 lg:p-10 shadow-soft">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#EA825C]"></span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-[#6E56CF] dark:text-[#C0B0FF]" data-i18n="skill_heading">Keahlian Teknis &amp; Perangkat</h3>
+        </div>
+        <p class="text-[11px] font-bold tracking-widest uppercase text-[#5E5773] dark:text-[#C5BEDD] mb-7" data-i18n="tools_subtitle">
+          PERANGKAT &amp; SOFTWARE
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-5">
+          <div data-skill-tags="Office Management,Organizational Management" class="skill-tile tool-card-item flex flex-col items-center text-center">
+            <div class="w-16 h-16 rounded-2xl bg-white border border-[#185ABD]/20 shadow-sm flex items-center justify-center p-2.5">
+              <svg viewBox="0 0 48 48" class="w-full h-full">
+                <rect x="14" y="6" width="28" height="36" rx="4" fill="#2B7CD3" />
+                <path d="M14 15h28v9H14z" fill="#185ABD" />
+                <path d="M14 24h28v9H14z" fill="#103F91" />
+                <rect x="4" y="13" width="22" height="22" rx="4" fill="#185ABD" />
+                <path d="M9.5 19l2.4 10h2.2l1.9-7.2L17.9 29h2.2l2.4-10h-2.1l-1.4 6.9-1.8-6.9h-2.4l-1.8 6.9-1.4-6.9H9.5z" fill="#FFFFFF" />
+              </svg>
+            </div>
+            <span class="mt-2.5 text-xs font-bold text-[#221C35] dark:text-[#F5F2FF]">Word</span>
+            <span class="mt-0.5 text-[10px] text-[#5E5773] dark:text-[#C5BEDD] leading-tight" data-i18n="tool_word_sub">Dokumen &amp; Persuratan</span>
+          </div>
+
+          <div data-skill-tags="Office Management,Human Resource Management" class="skill-tile tool-card-item flex flex-col items-center text-center">
+            <div class="w-16 h-16 rounded-2xl bg-white border border-[#107C41]/20 shadow-sm flex items-center justify-center p-2.5">
+              <svg viewBox="0 0 48 48" class="w-full h-full">
+                <rect x="14" y="6" width="28" height="36" rx="4" fill="#33C481" />
+                <path d="M14 15h28v9H14z" fill="#21A366" />
+                <path d="M14 24h28v9H14z" fill="#107C41" />
+                <rect x="4" y="13" width="22" height="22" rx="4" fill="#107C41" />
+                <path d="M10.2 19l3.6 5-3.8 5h2.6l2.4-3.4 2.4 3.4h2.6l-3.8-5 3.6-5h-2.5l-2.3 3.3-2.3-3.3h-2.5z" fill="#FFFFFF" />
+              </svg>
+            </div>
+            <span class="mt-2.5 text-xs font-bold text-[#221C35] dark:text-[#F5F2FF]">Excel</span>
+            <span class="mt-0.5 text-[10px] text-[#5E5773] dark:text-[#C5BEDD] leading-tight" data-i18n="tool_excel_sub">Spreadsheet &amp; Data</span>
+          </div>
+
+          <div data-skill-tags="Office Management,Organizational Management,Event Management" class="skill-tile tool-card-item flex flex-col items-center text-center">
+            <div class="w-16 h-16 rounded-2xl bg-white border border-[#C43E1C]/20 shadow-sm flex items-center justify-center p-2.5">
+              <svg viewBox="0 0 48 48" class="w-full h-full">
+                <circle cx="27" cy="24" r="16" fill="#FF8F6B" />
+                <path d="M27 8a16 16 0 0 1 16 16H27V8z" fill="#ED6C47" />
+                <path d="M27 24h16a16 16 0 0 1-16 16V24z" fill="#D35230" />
+                <rect x="4" y="13" width="22" height="22" rx="4" fill="#C43E1C" />
+                <path d="M11 29V19h4.6c2.2 0 3.7 1.3 3.7 3.3 0 2.1-1.5 3.4-3.8 3.4h-2.3V29H11zm2.2-5.1h2.1c1.1 0 1.8-.6 1.8-1.6 0-.9-.7-1.5-1.8-1.5h-2.1v3.1z" fill="#FFFFFF" />
+              </svg>
+            </div>
+            <span class="mt-2.5 text-xs font-bold text-[#221C35] dark:text-[#F5F2FF]">PowerPoint</span>
+            <span class="mt-0.5 text-[10px] text-[#5E5773] dark:text-[#C5BEDD] leading-tight" data-i18n="tool_ppt_sub">Presentasi &amp; Materi</span>
+          </div>
+
+          <div data-skill-tags="Office Management,Organizational Management,Human Resource Management" class="skill-tile tool-card-item flex flex-col items-center text-center">
+            <div class="w-16 h-16 rounded-2xl bg-white border border-[#DDD4F8] shadow-sm flex items-center justify-center p-3">
+              <svg viewBox="0 0 48 48" class="w-full h-full">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+              </svg>
+            </div>
+            <span class="mt-2.5 text-xs font-bold text-[#221C35] dark:text-[#F5F2FF]">Google Workspace</span>
+            <span class="mt-0.5 text-[10px] text-[#5E5773] dark:text-[#C5BEDD] leading-tight" data-i18n="tool_gws_sub">Kolaborasi &amp; Dokumen Daring</span>
+          </div>
+
+          <div data-skill-tags="Public Relations & Publication,Digital Content Creation,Event Management" class="skill-tile tool-card-item flex flex-col items-center text-center">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#00C4CC] via-[#3B82F6] to-[#7D2AE8] shadow-sm flex items-center justify-center p-2">
+              <span class="text-white font-extrabold italic text-base tracking-tight">Canva</span>
+            </div>
+            <span class="mt-2.5 text-xs font-bold text-[#221C35] dark:text-[#F5F2FF]">Canva</span>
+            <span class="mt-0.5 text-[10px] text-[#5E5773] dark:text-[#C5BEDD] leading-tight" data-i18n="tool_canva_sub">Desain Grafis &amp; Publikasi</span>
+          </div>
+
+          <div data-skill-tags="Public Relations & Publication,Digital Content Creation" class="skill-tile tool-card-item flex flex-col items-center text-center">
+            <div class="w-16 h-16 rounded-2xl bg-[#111111] border border-white/15 shadow-sm flex items-center justify-center p-3">
+              <svg viewBox="0 0 48 48" class="w-full h-full" fill="none">
+                <path d="M10 15L38 33M38 15L10 33" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+                <path d="M10 15V21M38 15V21M10 33V27M38 33V27" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="mt-2.5 text-xs font-bold text-[#221C35] dark:text-[#F5F2FF]">CapCut</span>
+            <span class="mt-0.5 text-[10px] text-[#5E5773] dark:text-[#C5BEDD] leading-tight" data-i18n="tool_capcut_sub">Penyuntingan Video</span>
+          </div>
+
+          <div data-skill-tags="Public Relations & Publication,Digital Content Creation" class="skill-tile tool-card-item flex flex-col items-center text-center">
+            <div class="w-16 h-16 rounded-2xl bg-[#1D1D24] border border-white/15 shadow-sm flex items-center justify-center p-2.5">
+              <svg viewBox="0 0 48 48" class="w-full h-full" fill="none">
+                <path d="M9 15L16.5 33L24 15" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M27 33V15L39 33V15" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <span class="mt-2.5 text-xs font-bold text-[#221C35] dark:text-[#F5F2FF]">VN</span>
+            <span class="mt-0.5 text-[10px] text-[#5E5773] dark:text-[#C5BEDD] leading-tight" data-i18n="tool_vn_sub">Penyuntingan Video Pendek</span>
+          </div>
+
+          <div data-skill-tags="Office Management,Digital Content Creation,Organizational Management" class="skill-tile tool-card-item flex flex-col items-center text-center">
+            <div class="w-16 h-16 rounded-2xl bg-white border border-[#007ACC]/20 shadow-sm flex items-center justify-center p-2.5">
+              <svg viewBox="0 0 48 48" class="w-full h-full">
+                <path fill="#0065A9" d="M35.4 6.4L18.2 22.1 9.4 15.4 6 17.1v13.8l3.4 1.7 8.8-6.7 17.2 15.7L42 38.4V9.6l-6.6-3.2z" />
+                <path fill="#007ACC" d="M35.4 6.4L18.2 22.1l17.2 19.5L42 38.4V9.6l-6.6-3.2z" />
+                <path fill="#24ADF3" d="M35.4 6.4v35.2L42 38.4V9.6l-6.6-3.2z" />
+                <path fill="#1F9CF0" d="M9.4 15.4L6 17.1v13.8l3.4 1.7L21 24 9.4 15.4z" />
+              </svg>
+            </div>
+            <span class="mt-2.5 text-xs font-bold text-[#221C35] dark:text-[#F5F2FF]">VS Code</span>
+            <span class="mt-0.5 text-[10px] text-[#5E5773] dark:text-[#C5BEDD] leading-tight" data-i18n="tool_vscode_sub">Pengelolaan Berkas &amp; Kode</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interest & Soft Skills Card -->
+      <div class="surface-card rounded-3xl p-6 sm:p-8 lg:p-10 shadow-soft space-y-6">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#EA825C]"></span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-[#6E56CF] dark:text-[#C0B0FF]" data-i18n="interest_heading">Minat</h3>
+        </div>
+
+        <div id="interest-pills-container" class="flex flex-wrap gap-2.5">
+          <button type="button" data-interest-key="Office Management" onclick="selectInterest(this, 'Office Management')" class="interest-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#6E56CF] text-white shadow-sm hover:-translate-y-0.5 transition-all">
+            Manajemen Perkantoran
+          </button>
+          <button type="button" data-interest-key="Organizational Management" onclick="selectInterest(this, 'Organizational Management')" class="interest-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#FFEDE4] dark:bg-[#38252B] text-[#9A4223] dark:text-[#FFB195] hover:bg-[#FFE0D1] hover:-translate-y-0.5 transition-all">
+            Manajemen Organisasi
+          </button>
+          <button type="button" data-interest-key="Human Resource Management" onclick="selectInterest(this, 'Human Resource Management')" class="interest-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#FFEDE4] dark:bg-[#38252B] text-[#9A4223] dark:text-[#FFB195] hover:bg-[#FFE0D1] hover:-translate-y-0.5 transition-all">
+            Manajemen SDM
+          </button>
+          <button type="button" data-interest-key="Public Relations & Publication" onclick="selectInterest(this, 'Public Relations & Publication')" class="interest-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#FFEDE4] dark:bg-[#38252B] text-[#9A4223] dark:text-[#FFB195] hover:bg-[#FFE0D1] hover:-translate-y-0.5 transition-all">
+            Hubungan Masyarakat &amp; Publikasi
+          </button>
+          <button type="button" data-interest-key="Event Management" onclick="selectInterest(this, 'Event Management')" class="interest-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#FFEDE4] dark:bg-[#38252B] text-[#9A4223] dark:text-[#FFB195] hover:bg-[#FFE0D1] hover:-translate-y-0.5 transition-all">
+            Manajemen Acara
+          </button>
+          <button type="button" data-interest-key="Digital Content Creation" onclick="selectInterest(this, 'Digital Content Creation')" class="interest-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#FFEDE4] dark:bg-[#38252B] text-[#9A4223] dark:text-[#FFB195] hover:bg-[#FFE0D1] hover:-translate-y-0.5 transition-all">
+            Pembuatan Konten Digital
+          </button>
+        </div>
+
+        <div class="pt-3 border-t border-[#DDD4F8] dark:border-[#2F294B]">
+          <p class="text-[11px] font-bold tracking-widest uppercase text-[#5E5773] dark:text-[#C5BEDD] mb-3" data-i18n="soft_skills_label">KETERAMPILAN INTERPERSONAL</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#221D3A] border border-[#DDD4F8] dark:border-[#352F54] text-xs font-semibold text-[#221C35] dark:text-[#F5F2FF]" data-i18n="ss_1">Koordinasi Administrasi</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#221D3A] border border-[#DDD4F8] dark:border-[#352F54] text-xs font-semibold text-[#221C35] dark:text-[#F5F2FF]" data-i18n="ss_2">Manajemen Organisasi &amp; Waktu</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#221D3A] border border-[#DDD4F8] dark:border-[#352F54] text-xs font-semibold text-[#221C35] dark:text-[#F5F2FF]" data-i18n="ss_3">Komunikasi Efektif</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#221D3A] border border-[#DDD4F8] dark:border-[#352F54] text-xs font-semibold text-[#221C35] dark:text-[#F5F2FF]" data-i18n="ss_4">Ketelitian Detail</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#221D3A] border border-[#DDD4F8] dark:border-[#352F54] text-xs font-semibold text-[#221C35] dark:text-[#F5F2FF]" data-i18n="ss_5">Kepemimpinan &amp; Koordinasi Tim</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#221D3A] border border-[#DDD4F8] dark:border-[#352F54] text-xs font-semibold text-[#221C35] dark:text-[#F5F2FF]" data-i18n="ss_6">Pemecahan Masalah</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#221D3A] border border-[#DDD4F8] dark:border-[#352F54] text-xs font-semibold text-[#221C35] dark:text-[#F5F2FF]" data-i18n="ss_7">Adaptabilitas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PENGALAMAN SECTION -->
+    <section id="pengalaman" class="scroll-mt-28 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#EA825C]"></span>
+          <h2 class="text-xs font-extrabold tracking-widest uppercase text-[#EA825C]" data-i18n="exp_eyebrow">
+            PENGALAMAN
+          </h2>
+        </div>
+        <div class="inline-flex items-center gap-2">
+          <button type="button" onclick="scrollExpCarousel(-1)" aria-label="Previous Experience" class="w-9 h-9 rounded-full bg-[#221C35] dark:bg-[#6E56CF] text-white shadow-sm flex items-center justify-center hover:bg-[#6E56CF] transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" /></svg>
+          </button>
+          <button type="button" onclick="scrollExpCarousel(1)" aria-label="Next Experience" class="w-9 h-9 rounded-full bg-[#221C35] dark:bg-[#6E56CF] text-white shadow-sm flex items-center justify-center hover:bg-[#6E56CF] transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="exp-carousel-track" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth py-2">
+        <button type="button" onclick="openExperienceModal('dpm')" class="surface-card min-w-[235px] sm:min-w-[250px] flex-1 rounded-3xl p-6 shadow-soft text-center group flex flex-col items-center justify-between">
+          <div class="w-20 h-20 rounded-2xl bg-[#F3EFFD] dark:bg-[#2B2447] flex flex-col items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+            <span class="font-extrabold text-xl tracking-tight text-[#6E56CF] dark:text-[#C5B6FF]">DPM</span>
+            <span class="text-[9px] font-bold tracking-wider uppercase text-[#533EB2] dark:text-[#9E8AE8]">MP FIP UNJ</span>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm text-[#221C35] dark:text-[#F5F2FF]">DPM MP FIP UNJ</h3>
+            <p class="text-xs text-[#5E5773] dark:text-[#C5BEDD] mt-1" data-i18n="exp_dpm_sub">Minat &amp; Bakat, HPD, Acara</p>
+            <span class="inline-block mt-2.5 text-[11px] font-bold text-[#6E56CF] dark:text-[#C5B6FF] bg-[#F3EFFD] dark:bg-[#2B2447] px-3 py-0.5 rounded-full" data-i18n="exp_dpm_period">Jan 2025 – Feb 2026</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="openExperienceModal('kpu')" class="surface-card min-w-[235px] sm:min-w-[250px] flex-1 rounded-3xl p-6 shadow-soft text-center group flex flex-col items-center justify-between">
+          <div class="w-20 h-20 rounded-2xl bg-[#FFF3ED] dark:bg-[#38252B] flex flex-col items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+            <span class="font-extrabold text-xl tracking-tight text-[#EA825C] dark:text-[#FF9C78]">KPU</span>
+            <span class="text-[9px] font-bold tracking-wider uppercase text-[#B54B24] dark:text-[#FF8559]">MP FIP UNJ</span>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm text-[#221C35] dark:text-[#F5F2FF]">KPU MP FIP UNJ</h3>
+            <p class="text-xs text-[#5E5773] dark:text-[#C5BEDD] mt-1" data-i18n="exp_kpu_sub">Humas, Publikasi &amp; Dokumentasi</p>
+            <span class="inline-block mt-2.5 text-[11px] font-bold text-[#D4663F] dark:text-[#FF9C78] bg-[#FFF3ED] dark:bg-[#38252B] px-3 py-0.5 rounded-full" data-i18n="exp_kpu_period">Jul – Des 2025</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="openExperienceModal('mpexpo')" class="surface-card min-w-[235px] sm:min-w-[250px] flex-1 rounded-3xl p-6 shadow-soft text-center group flex flex-col items-center justify-between">
+          <div class="w-20 h-20 rounded-2xl bg-[#EEF4FF] dark:bg-[#1E2B4A] flex flex-col items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+            <span class="font-extrabold text-lg tracking-tight text-[#5B8DEF] dark:text-[#98B9FF]">MP EXPO</span>
+            <span class="text-[9px] font-bold tracking-wider uppercase text-[#4372D1] dark:text-[#7AA3FA]">HIMA MP UNJ</span>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm text-[#221C35] dark:text-[#F5F2FF]">MP EXPO HIMA MP UNJ</h3>
+            <p class="text-xs text-[#5E5773] dark:text-[#C5BEDD] mt-1" data-i18n="exp_expo_sub">Humas, Publikasi &amp; Dokumentasi</p>
+            <span class="inline-block mt-2.5 text-[11px] font-bold text-[#4372D1] dark:text-[#98B9FF] bg-[#EEF4FF] dark:bg-[#1E2B4A] px-3 py-0.5 rounded-full" data-i18n="exp_expo_period">Sep – Des 2024</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="openExperienceModal('aiready')" class="surface-card min-w-[235px] sm:min-w-[250px] flex-1 rounded-3xl p-6 shadow-soft text-center group flex flex-col items-center justify-between">
+          <div class="w-20 h-20 rounded-2xl bg-[#F3EFFD] dark:bg-[#2B2447] flex flex-col items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+            <span class="font-extrabold text-lg tracking-tight text-[#533EB2] dark:text-[#C5B6FF]">AI Ready</span>
+            <span class="text-[9px] font-bold tracking-wider uppercase text-[#6E56CF] dark:text-[#9E8AE8]">ASEAN</span>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm text-[#221C35] dark:text-[#F5F2FF]">AI Ready ASEAN</h3>
+            <p class="text-xs text-[#5E5773] dark:text-[#C5BEDD] mt-1" data-i18n="exp_ai_sub">Pelatihan modul AI</p>
+            <span class="inline-block mt-2.5 text-[11px] font-bold text-[#6E56CF] dark:text-[#C5B6FF] bg-[#F3EFFD] dark:bg-[#2B2447] px-3 py-0.5 rounded-full" data-i18n="exp_ai_period">Des 2025</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="openExperienceModal('akademik')" class="surface-card min-w-[235px] sm:min-w-[250px] flex-1 rounded-3xl p-6 shadow-soft text-center group flex flex-col items-center justify-between">
+          <div class="w-20 h-20 rounded-2xl bg-[#FFF3ED] dark:bg-[#38252B] flex flex-col items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+            <span class="font-extrabold text-lg tracking-tight text-[#D4663F] dark:text-[#FF9C78]">DPR RI</span>
+            <span class="text-[9px] font-bold tracking-wider uppercase text-[#9A4223] dark:text-[#FFB195]" data-i18n="exp_akad_badge_sub">&amp; Kurikulum</span>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm text-[#221C35] dark:text-[#F5F2FF]" data-i18n="exp_akad_title">Visitasi DPR RI &amp; Observasi</h3>
+            <p class="text-xs text-[#5E5773] dark:text-[#C5BEDD] mt-1" data-i18n="exp_akad_sub">Legislasi &amp; Pengembangan Kurikulum</p>
+            <span class="inline-block mt-2.5 text-[11px] font-bold text-[#D4663F] dark:text-[#FF9C78] bg-[#FFF3ED] dark:bg-[#38252B] px-3 py-0.5 rounded-full" data-i18n="exp_akad_period">2025</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. KARYA SECTION (3 FOLDER CARDS WITHOUT PROJECT COUNTS OR HELPER CAPTIONS) -->
+    <section id="karya" class="scroll-mt-28 space-y-10">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#EA825C]"></span>
+        <h2 class="text-xs font-extrabold tracking-widest uppercase text-[#EA825C]" data-i18n="works_eyebrow">
+          KARYA
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-4">
+        <button type="button" onclick="openCategoryDetail('admin')" class="folder-card text-left rounded-[28px] bg-gradient-to-b from-[#EBE5FC] to-[#C8BAF8] dark:from-[#2C244A] dark:to-[#45367A] pt-8 px-4 pb-0 shadow-card overflow-hidden">
+          <div class="relative h-28 flex items-end justify-center pointer-events-none">
+            <div class="peek-left w-24 h-28 rounded-xl bg-white dark:bg-[#1E1933] shadow-md border border-[#DDD4F8] dark:border-[#392F63] p-2.5 flex flex-col justify-between -mr-4">
+              <span class="text-[8px] font-extrabold text-[#6E56CF] dark:text-[#C5B6FF] uppercase">MoU</span>
+              <div class="space-y-1">
+                <div class="h-1.5 w-full bg-[#EBE5FC] dark:bg-[#322959] rounded"></div>
+                <div class="h-1.5 w-4/5 bg-[#F3EFFD] dark:bg-[#292249] rounded"></div>
+              </div>
+              <span class="text-[7px] font-bold text-[#5E5773] dark:text-[#C5BEDD]">DPM × HIMA</span>
+            </div>
+            <div class="peek-center w-28 h-32 rounded-xl bg-white dark:bg-[#1E1933] shadow-lg border border-[#DDD4F8] dark:border-[#392F63] p-3 z-10 flex flex-col justify-between">
+              <span class="px-1.5 py-0.5 rounded bg-[#6E56CF] text-white text-[7px] font-bold w-fit" data-i18n="f1_peek_tag">SIDANG UMUM</span>
+              <div>
+                <p class="text-[10px] font-extrabold text-[#221C35] dark:text-[#F5F2FF] leading-tight" data-i18n="f1_peek_title">Rundown &amp; Presidium</p>
+                <p class="text-[8px] text-[#5E5773] dark:text-[#C5BEDD] mt-0.5">2025/2026</p>
+              </div>
+              <div class="h-1.5 w-full bg-[#6E56CF]/20 rounded-full overflow-hidden">
+                <div class="h-full w-3/4 bg-[#6E56CF]"></div>
+              </div>
+            </div>
+            <div class="peek-right w-24 h-28 rounded-xl bg-white dark:bg-[#1E1933] shadow-md border border-[#DDD4F8] dark:border-[#392F63] p-2.5 flex flex-col justify-between -ml-4">
+              <span class="text-[8px] font-extrabold text-[#EA825C] dark:text-[#FF9C78] uppercase" data-i18n="f1_peek_right_tag">PROPOSAL</span>
+              <div class="space-y-1">
+                <div class="h-1.5 w-full bg-[#FFEDE4] dark:bg-[#3A252E] rounded"></div>
+                <div class="h-1.5 w-3/4 bg-[#FFEDE4] dark:bg-[#3A252E] rounded"></div>
+              </div>
+              <span class="text-[7px] font-bold text-[#5E5773] dark:text-[#C5BEDD]">MP EXPO</span>
+            </div>
+          </div>
+          <div class="folder-flap-lavender -mx-4 mt-1 rounded-[26px] p-6 sm:p-7 text-white relative z-20 border-t border-white/40">
+            <div class="flex items-end justify-between gap-2 mt-1">
+              <h3 class="text-xl sm:text-2xl font-extrabold leading-tight tracking-tight" data-i18n="cat_admin_title">
+                Administration &amp; Governance
+              </h3>
+              <span class="text-xl font-bold shrink-0">→</span>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" onclick="openCategoryDetail('pr')" class="folder-card text-left rounded-[28px] bg-gradient-to-b from-[#FFEDE4] to-[#FFCDB8] dark:from-[#47292E] dark:to-[#6E3B34] pt-8 px-4 pb-0 shadow-card overflow-hidden">
+          <div class="relative h-28 flex items-end justify-center pointer-events-none">
+            <div class="peek-left w-24 h-28 rounded-xl bg-gradient-to-br from-[#EA825C] to-[#D4663F] text-white shadow-md p-2.5 flex flex-col justify-between -mr-4">
+              <span class="text-[7px] font-bold uppercase tracking-wider bg-white/20 px-1.5 py-0.5 rounded w-fit">KPU MP</span>
+              <p class="text-[9px] font-extrabold leading-tight">Open Recruitment</p>
+              <span class="text-[7px] opacity-85">@kpumpunj</span>
+            </div>
+            <div class="peek-center w-28 h-32 rounded-xl bg-white dark:bg-[#1E1933] shadow-lg border border-[#FFD9C8] dark:border-[#4A3134] p-3 z-10 flex flex-col justify-between">
+              <div class="flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-[#EA825C]"></span>
+                <span class="text-[7px] font-extrabold text-[#221C35] dark:text-[#F5F2FF]">INSTAGRAM FEED</span>
+              </div>
+              <div class="rounded-lg bg-gradient-to-r from-[#FFEDE4] to-[#F3EFFD] dark:from-[#38252B] dark:to-[#2B2447] p-2 text-center">
+                <p class="text-[10px] font-extrabold text-[#221C35] dark:text-[#F5F2FF]" data-i18n="f2_peek_count">≥21 Konten</p>
+                <p class="text-[7px] font-semibold text-[#5E5773] dark:text-[#C5BEDD]" data-i18n="f2_peek_sub">Feed, Reels &amp; Live Report</p>
+              </div>
+              <div class="flex justify-between text-[7px] font-bold text-[#EA825C] dark:text-[#FF9C78]">
+                <span>DPM</span><span>KPU</span><span>MP EXPO</span>
+              </div>
+            </div>
+            <div class="peek-right w-24 h-28 rounded-xl bg-[#221C35] text-white shadow-md p-2.5 flex flex-col justify-between -ml-4">
+              <span class="text-[7px] font-bold text-[#D7CBFA]">DPM MP</span>
+              <p class="text-[9px] font-extrabold leading-tight" data-i18n="f2_peek_right">10+ Konten Digital</p>
+              <span class="text-[7px] text-white/75" data-i18n="f2_peek_right_sub">Reels &amp; Poster</span>
+            </div>
+          </div>
+          <div class="folder-flap-peach -mx-4 mt-1 rounded-[26px] p-6 sm:p-7 text-white relative z-20 border-t border-white/40">
+            <div class="flex items-end justify-between gap-2 mt-1">
+              <h3 class="text-xl sm:text-2xl font-extrabold leading-tight tracking-tight" data-i18n="cat_pr_title">
+                Public Relations &amp; Social Media
+              </h3>
+              <span class="text-xl font-bold shrink-0">→</span>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" onclick="openCategoryDetail('visual')" class="folder-card text-left rounded-[28px] bg-gradient-to-b from-[#E6EFFF] to-[#BFD4FF] dark:from-[#223257] dark:to-[#324D87] pt-8 px-4 pb-0 shadow-card overflow-hidden">
+          <div class="relative h-28 flex items-end justify-center pointer-events-none">
+            <div class="peek-left w-24 h-28 rounded-xl bg-white dark:bg-[#1E1933] shadow-md border border-[#D4E2FF] dark:border-[#2C3A5C] p-2.5 flex flex-col justify-between -mr-4">
+              <span class="text-[7px] font-extrabold text-[#5B8DEF] dark:text-[#98B9FF]">KEY VISUAL</span>
+              <div class="w-10 h-10 mx-auto rounded-full bg-[#EEF4FF] dark:bg-[#26365C] flex items-center justify-center text-base">🎨</div>
+              <span class="text-[7px] font-bold text-center text-[#221C35] dark:text-[#F5F2FF]" data-i18n="f3_peek_left">Maskot Acara</span>
+            </div>
+            <div class="peek-center w-28 h-32 rounded-xl bg-gradient-to-b from-[#5B8DEF] to-[#4372D1] text-white shadow-lg p-3 z-10 flex flex-col justify-between">
+              <span class="text-[7px] font-bold uppercase tracking-wider bg-white/20 px-1.5 py-0.5 rounded w-fit">MP EXPO</span>
+              <div>
+                <p class="text-[10px] font-extrabold leading-tight" data-i18n="f3_peek_center_title">Event Mascot &amp; Visual Kit</p>
+                <p class="text-[7px] text-white/85 mt-0.5" data-i18n="f3_peek_center_sub">Banner &amp; Poster</p>
+              </div>
+              <span class="text-[7px] font-semibold">Canva • CapCut • VN</span>
+            </div>
+            <div class="peek-right w-24 h-28 rounded-xl bg-white dark:bg-[#1E1933] shadow-md border border-[#D4E2FF] dark:border-[#2C3A5C] p-2.5 flex flex-col justify-between -ml-4">
+              <span class="text-[7px] font-extrabold text-[#6E56CF] dark:text-[#C5B6FF]" data-i18n="f3_peek_right_tag">DOKUMENTASI</span>
+              <p class="text-[9px] font-extrabold text-[#221C35] dark:text-[#F5F2FF] leading-tight" data-i18n="f3_peek_right_title">Foto &amp; Video Liputan</p>
+              <span class="text-[7px] font-semibold text-[#5E5773] dark:text-[#C5BEDD]">DPM &amp; KPU</span>
+            </div>
+          </div>
+          <div class="folder-flap-periwinkle -mx-4 mt-1 rounded-[26px] p-6 sm:p-7 text-white relative z-20 border-t border-white/40">
+            <div class="flex items-end justify-between gap-3 mt-1">
+              <h3 class="text-xl sm:text-2xl font-extrabold leading-tight tracking-tight text-white" data-i18n="cat_visual_title">
+                Visual Identity &amp; Documentation
+              </h3>
+              <span class="text-xl font-bold text-white shrink-0">→</span>
+            </div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. KONTAK SECTION -->
+    <section id="kontak" class="scroll-mt-28 pt-2">
+      <div class="surface-card rounded-[32px] shadow-card p-6 sm:p-8 lg:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-3">
+            <div class="inline-flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#EA825C]"></span>
+              <span class="text-xs font-extrabold tracking-widest uppercase text-[#EA825C]" data-i18n="contact_eyebrow">
+                KONTAK
+              </span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#6E56CF] dark:text-[#C0B0FF] leading-tight" data-i18n="contact_heading">
+              Mari bekerja sama
+            </h2>
+            <p class="text-xs sm:text-sm text-[#5E5773] dark:text-[#C5BEDD] max-w-sm" data-i18n="contact_sub">
+              Terbuka terhadap peluang pengembangan profesional melalui program magang, pekerjaan, kolaborasi organisasi, serta keterlibatan dalam pengelolaan acara.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <!-- Email Row -->
+            <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 p-4 rounded-2xl bg-[#FCFBFF] dark:bg-[#151226] border border-[#DDD4F8] dark:border-[#2C2647]">
+              <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                <div class="w-11 h-11 rounded-xl bg-white dark:bg-[#221D3A] border border-[#DDD4F8] dark:border-[#352F54] shadow-sm flex items-center justify-center shrink-0 p-2">
+                  <svg viewBox="0 0 48 48" class="w-full h-full" aria-hidden="true">
+                    <path fill="#4285F4" d="M6 14v20c0 2.2 1.8 4 4 4h4V21l10 7.5L34 21v17h4c2.2 0 4-1.8 4-4V14l-18 13.5L6 14z" />
+                    <path fill="#34A853" d="M34 38h4c2.2 0 4-1.8 4-4V14l-8 6v18z" />
+                    <path fill="#FBBC05" d="M14 38h-4c-2.2 0-4-1.8-4-4V14l8 6v18z" />
+                    <path fill="#EA4335" d="M6 14c0-2.2 1.8-4 4-4h2l12 9 12-9h2c2.2 0 4 1.8 4 4L24 27.5 6 14z" />
+                  </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-[10px] font-extrabold tracking-wider uppercase text-[#5E5773] dark:text-[#C5BEDD]">EMAIL</p>
+                  <p class="text-xs sm:text-sm font-bold text-[#221C35] dark:text-[#F5F2FF] break-all select-all">sazkiatusy@gmail.com</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 ml-auto">
+                <a href="mailto:sazkiatusy@gmail.com" title="Email" class="w-9 h-9 rounded-full bg-white dark:bg-[#221D3A] border border-[#DDD4F8] dark:border-[#352F54] hover:border-[#6E56CF] text-[#5E5773] dark:text-[#C5BEDD] hover:text-[#6E56CF] flex items-center justify-center transition-all" aria-label="Send Email">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10" /></svg>
+                </a>
+                <button type="button" onclick="copyToClipboard('sazkiatusy@gmail.com', this)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#6E56CF] hover:bg-[#533EB2] text-white text-xs font-bold shadow-sm transition-all">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+                  <span data-i18n="btn_copy">Salin</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- WhatsApp Row -->
+            <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 p-4 rounded-2xl bg-[#FCFBFF] dark:bg-[#151226] border border-[#DDD4F8] dark:border-[#2C2647]">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-white dark:bg-[#221D3A] border border-[#DDD4F8] dark:border-[#352F54] shadow-sm flex items-center justify-center shrink-0 p-2">
+                  <svg viewBox="0 0 48 48" class="w-full h-full" aria-hidden="true">
+                    <path fill="#25D366" d="M24 4C12.95 4 4 12.95 4 24c0 3.53.92 6.85 2.53 9.72L4 44l10.52-2.48A19.9 19.9 0 0 0 24 44c11.05 0 20-8.95 20-20S35.05 4 24 4z" />
+                    <path fill="#FFFFFF" d="M34.6 29.3c-.5-.25-2.95-1.45-3.4-1.62-.45-.17-.78-.25-1.11.25-.33.5-1.28 1.62-1.57 1.95-.29.33-.58.37-1.08.12-.5-.25-2.11-.78-4.02-2.48-1.49-1.33-2.49-2.97-2.78-3.47-.29-.5-.03-.77.22-1.02.22-.22.5-.58.75-.87.25-.29.33-.5.5-.83.17-.33.08-.62-.04-.87-.12-.25-1.11-2.67-1.52-3.66-.4-.96-.81-.83-1.11-.85l-.95-.02c-.33 0-.87.12-1.32.62-.45.5-1.74 1.7-1.74 4.15 0 2.45 1.78 4.82 2.03 5.15.25.33 3.5 5.35 8.49 7.5 1.19.51 2.11.82 2.83 1.05 1.19.38 2.28.33 3.14.2.96-.14 2.95-1.2 3.36-2.37.41-1.16.41-2.16.29-2.37-.12-.21-.45-.33-.95-.58z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-[10px] font-extrabold tracking-wider uppercase text-[#5E5773] dark:text-[#C5BEDD]">WHATSAPP</p>
+                  <p class="text-xs sm:text-sm font-bold text-[#221C35] dark:text-[#F5F2FF] truncate select-all">
+                    +6281211469745
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 ml-auto">
+                <button type="button" onclick="copyToClipboard('+6281211469745', this)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#6E56CF] hover:bg-[#533EB2] text-white text-xs font-bold shadow-sm transition-all">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+                  <span data-i18n="btn_copy">Salin</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- LinkedIn Row -->
+            <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 p-4 rounded-2xl bg-[#FCFBFF] dark:bg-[#151226] border border-[#DDD4F8] dark:border-[#2C2647]">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-[#EEF4FF] dark:bg-[#1E2B4A] text-[#0A66C2] dark:text-[#66A6FF] flex items-center justify-center shrink-0 font-extrabold text-base">
+                  in
+                </div>
+                <div class="min-w-0">
+                  <p class="text-[10px] font-extrabold tracking-wider uppercase text-[#5E5773] dark:text-[#C5BEDD]">LINKEDIN</p>
+                  <p class="text-xs sm:text-sm font-bold text-[#221C35] dark:text-[#F5F2FF] truncate select-all">
+                    www.linkedin.com/in/sazkiatusy
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 ml-auto">
+                <a href="https://www.linkedin.com/in/sazkiatusy" target="_blank" rel="noopener noreferrer" title="LinkedIn" class="w-9 h-9 rounded-full bg-white dark:bg-[#221D3A] border border-[#DDD4F8] dark:border-[#352F54] hover:border-[#6E56CF] text-[#5E5773] dark:text-[#C5BEDD] hover:text-[#6E56CF] flex items-center justify-center transition-all" aria-label="Open LinkedIn Profile">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10" /></svg>
+                </a>
+                <button type="button" onclick="copyToClipboard('www.linkedin.com/in/sazkiatusy', this)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#6E56CF] hover:bg-[#533EB2] text-white text-xs font-bold shadow-sm transition-all">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+                  <span data-i18n="btn_copy">Salin</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Location Row -->
+            <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-[#FCFBFF] dark:bg-[#151226] border border-[#DDD4F8] dark:border-[#2C2647]">
+              <div class="w-11 h-11 rounded-xl bg-[#F3EFFD] dark:bg-[#2B2447] text-[#6E56CF] dark:text-[#C5B6FF] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-[10px] font-extrabold tracking-wider uppercase text-[#5E5773] dark:text-[#C5BEDD]" data-i18n="loc_label">LOKASI</p>
+                <p class="text-xs sm:text-sm font-bold text-[#221C35] dark:text-[#F5F2FF]">Jakarta, Indonesia</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CATEGORY DRILL-DOWN DETAIL VIEW -->
+  <section id="category-detail-view" class="hidden max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 pt-8 sm:pt-12 pb-20 space-y-12 sm:space-y-14">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <button type="button" onclick="showMainView()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 dark:bg-[#221D3A] border border-[#DDD4F8] dark:border-[#352F54] shadow-sm text-xs sm:text-sm font-bold text-[#221C35] dark:text-[#F5F2FF] hover:bg-[#F3EFFD] dark:hover:bg-[#2B2447] transition-all">
+        <span>←</span>
+        <span data-i18n="btn_back">Kembali ke Portofolio</span>
+      </button>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="openCategoryDetail('admin')" id="tab-cat-admin" class="cat-switch-pill px-4 py-2 rounded-full text-xs font-bold transition-all" data-i18n="tab_admin">
+          Administrasi &amp; Tata Kelola
+        </button>
+        <button type="button" onclick="openCategoryDetail('pr')" id="tab-cat-pr" class="cat-switch-pill px-4 py-2 rounded-full text-xs font-bold transition-all" data-i18n="tab_pr">
+          Humas &amp; Media Sosial
+        </button>
+        <button type="button" onclick="openCategoryDetail('visual')" id="tab-cat-visual" class="cat-switch-pill px-4 py-2 rounded-full text-xs font-bold transition-all" data-i18n="tab_visual">
+          Identitas Visual &amp; Dokumentasi
+        </button>
+      </div>
+    </div>
+
+    <div id="category-detail-content" class="space-y-12"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-[#E8E0FC]/80 dark:border-[#241E3E] bg-white/75 dark:bg-[#120F22]/85 backdrop-blur-sm">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 py-6 flex items-center justify-between text-xs text-[#5E5773] dark:text-[#C5BEDD]">
+      <p class="font-semibold text-[#221C35] dark:text-[#F5F2FF]">© 2026 Sazkia Nailatusy</p>
+    </div>
+  </footer>
+
+  <!-- EXPERIENCE DETAIL MODAL -->
+  <div id="exp-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#221C35]/50 dark:bg-black/70 backdrop-blur-sm" onclick="closeExperienceModal(event)">
+    <div class="bg-white dark:bg-[#1C1830] rounded-3xl max-w-xl w-full p-7 sm:p-8 shadow-2xl border border-[#DDD4F8] dark:border-[#342C58] space-y-5 relative" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeExperienceModal()" aria-label="Close modal" class="w-9 h-9 rounded-full bg-[#FCFBFF] dark:bg-[#272142] border border-[#DDD4F8] dark:border-[#3B3263] flex items-center justify-center text-[#221C35] dark:text-[#F5F2FF] hover:bg-[#FFEDE4] dark:hover:bg-[#38252B] transition-colors absolute top-6 right-6">
+        ✕
+      </button>
+      <div id="exp-modal-body" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- IMAGE PREVIEW LIGHTBOX MODAL (READ-ONLY) -->
+  <div id="work-lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#221C35]/75 dark:bg-black/80 backdrop-blur-md" onclick="closeWorkLightbox(event)">
+    <div class="bg-white dark:bg-[#1C1830] rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl border border-[#DDD4F8] dark:border-[#342C58] space-y-4 relative" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeWorkLightbox()" aria-label="Close preview" class="w-9 h-9 rounded-full bg-[#FCFBFF] dark:bg-[#272142] border border-[#DDD4F8] dark:border-[#3B3263] flex items-center justify-center text-[#221C35] dark:text-[#F5F2FF] hover:bg-[#FFEDE4] dark:hover:bg-[#38252B] transition-colors absolute top-4 right-4 z-10">
+        ✕
+      </button>
+      <div class="w-full max-h-[75vh] overflow-hidden rounded-2xl bg-[#FCFBFF] dark:bg-[#151226] flex items-center justify-center">
+        <img id="work-lightbox-img" src="" alt="" class="max-h-[72vh] w-auto object-contain rounded-xl" />
+      </div>
+      <p id="work-lightbox-caption" class="text-sm sm:text-base font-extrabold text-center text-[#221C35] dark:text-[#F5F2FF]"></p>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-[#221C35] dark:bg-[#735CE0] text-white px-5 py-3 rounded-full shadow-lg text-xs font-bold flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-[#C7B9F8] dark:bg-white"></span>
+    <span id="toast-text">Tersalin</span>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. BILINGUAL DICTIONARY (ID / EN)
+    // ==========================================
+    let currentLang = 'id';
+    let currentCategory = null;
+    let activeInterestKey = 'Office Management';
+
+    // Storage keys for persistent user-uploaded images
+    const STORAGE_KEYS = {
+      profilePhoto: 'sazkia_portfolio_profile_photo_v1',
+      unjLogo: 'sazkia_portfolio_unj_logo_v1',
+      worksGallery: 'sazkia_portfolio_works_gallery_v1'
+    };
+
+    // Locked image paths for each Karya category (PR has 13 collage items; Admin & Visual have 2 items each)
+    const categoryWorksImages = {
+      admin: ['karya-administrasi-2.png', 'karya-administrasi-1.jpeg'],
+      pr: Array.from({ length: 13 }, (_, i) => `karya-humas-${i + 1}.jpeg`),
+      visual: ['karya-identitas-1.jpeg', 'karya-identitas-2.jpeg']
+    };
+
+    // Track which card index is in front in the diagonal motion stack per category
+    let categoryFrontIndex = {
+      admin: 0,
+      pr: 0,
+      visual: 0
+    };
+
+    let pendingUploadTarget = { category: 'admin', index: 0 };
+
+    const interestLabels = {
+      id: {
+        'Office Management': 'Manajemen Perkantoran',
+        'Organizational Management': 'Manajemen Organisasi',
+        'Human Resource Management': 'Manajemen SDM',
+        'Public Relations & Publication': 'Hubungan Masyarakat & Publikasi',
+        'Event Management': 'Manajemen Acara',
+        'Digital Content Creation': 'Pembuatan Konten Digital'
+      },
+      en: {
+        'Office Management': 'Office Management',
+        'Organizational Management': 'Organizational Management',
+        'Human Resource Management': 'Human Resource Management',
+        'Public Relations & Publication': 'Public Relations & Publication',
+        'Event Management': 'Event Management',
+        'Digital Content Creation': 'Digital Content Creation'
+      }
+    };
+
+    const i18n = {
+      id: {
+        nav_profil: 'Profil',
+        nav_pengalaman: 'Pengalaman',
+        nav_karya: 'Karya',
+        nav_kontak: 'Kontak',
+        hero_role: 'Spesialis Administrasi Manajemen Organisasi & Publikasi',
+        upload_photo_btn: 'Ganti Foto Profil',
+        upload_logo_btn: 'Ganti Logo',
+        about_eyebrow: 'PROFIL DIRI',
+        about_bio: 'Mahasiswi Manajemen Pendidikan di Universitas Negeri Jakarta dengan minat pada Manajemen Perkantoran, Manajemen Organisasi, dan Manajemen Sumber Daya Manusia. Berpengalaman mengoordinasikan dan memimpin program organisasi, menyusun perjanjian kerja sama (MoU), mengelola administrasi dan dokumen, merancang susunan acara, serta menangani dokumentasi dan publikasi kegiatan.',
+        edu_uni: 'Universitas Negeri Jakarta',
+        edu_gpa: 'IPK 3,89/4,00',
+        edu_detail: 'S1 Manajemen Pendidikan, Fakultas Ilmu Pendidikan • Sep 2024 – Sekarang',
+        skill_heading: 'Keahlian Teknis & Perangkat',
+        tools_subtitle: 'PERANGKAT & SOFTWARE',
+        tool_word_sub: 'Dokumen & Persuratan',
+        tool_excel_sub: 'Spreadsheet & Data',
+        tool_ppt_sub: 'Presentasi & Materi',
+        tool_gws_sub: 'Kolaborasi & Dokumen Daring',
+        tool_canva_sub: 'Desain Grafis & Publikasi',
+        tool_capcut_sub: 'Penyuntingan Video',
+        tool_vn_sub: 'Penyuntingan Video Pendek',
+        tool_vscode_sub: 'Pengelolaan Berkas & Kode',
+        interest_heading: 'Minat',
+        soft_skills_label: 'KETERAMPILAN INTERPERSONAL',
+        ss_1: 'Koordinasi Administrasi',
+        ss_2: 'Manajemen Organisasi & Waktu',
+        ss_3: 'Komunikasi Efektif',
+        ss_4: 'Ketelitian Detail',
+        ss_5: 'Kepemimpinan & Koordinasi Tim',
+        ss_6: 'Pemecahan Masalah',
+        ss_7: 'Adaptabilitas',
+        exp_eyebrow: 'PENGALAMAN',
+        exp_dpm_sub: 'Minat & Bakat, HPD, Acara',
+        exp_dpm_period: 'Jan 2025 – Feb 2026',
+        exp_kpu_sub: 'Humas, Publikasi & Dokumentasi',
+        exp_kpu_period: 'Jul – Des 2025',
+        exp_expo_sub: 'Humas, Publikasi & Dokumentasi',
+        exp_expo_period: 'Sep – Des 2024',
+        exp_ai_sub: 'Pelatihan modul AI',
+        exp_ai_period: 'Des 2025',
+        exp_akad_badge_sub: '& Kurikulum',
+        exp_akad_title: 'Visitasi DPR RI & Observasi',
+        exp_akad_sub: 'Legislasi & Pengembangan Kurikulum',
+        exp_akad_period: '2025',
+        works_eyebrow: 'KARYA',
+        f1_peek_tag: 'SIDANG UMUM',
+        f1_peek_title: 'Rundown & Presidium',
+        f1_peek_right_tag: 'PROPOSAL',
+        cat_admin_title: 'Administrasi & Tata Kelola',
+        f2_peek_count: '≥21 Konten',
+        f2_peek_sub: 'Feed, Reels & Live Report',
+        f2_peek_right: '10+ Konten Digital',
+        f2_peek_right_sub: 'Reels & Poster',
+        cat_pr_title: 'Humas & Media Sosial',
+        f3_peek_left: 'Maskot Acara',
+        f3_peek_center_title: 'Maskot Acara & Kit Visual',
+        f3_peek_center_sub: 'Banner & Poster',
+        f3_peek_right_tag: 'DOKUMENTASI',
+        f3_peek_right_title: 'Foto & Video Liputan',
+        cat_visual_title: 'Identitas Visual & Dokumentasi',
+        tab_admin: 'Administrasi & Tata Kelola',
+        tab_pr: 'Humas & Media Sosial',
+        tab_visual: 'Identitas Visual & Dokumentasi',
+        contact_eyebrow: 'KONTAK',
+        contact_heading: 'Mari bekerja sama',
+        contact_sub: 'Terbuka terhadap peluang pengembangan profesional melalui program magang, pekerjaan, kolaborasi organisasi, serta keterlibatan dalam pengelolaan acara.',
+        btn_copy: 'Salin',
+        loc_label: 'LOKASI',
+        btn_back: 'Kembali ke Portofolio',
+        copied_msg: 'Tersalin',
+        toast_dark_on: 'Mode Gelap aktif',
+        toast_dark_off: 'Mode Terang aktif',
+        toast_photo_ok: 'Foto profil diperbarui',
+        toast_logo_ok: 'Logo universitas diperbarui',
+        toast_work_ok: 'Gambar karya berhasil ditambahkan',
+        toast_storage_warn: 'Ukuran gambar terlalu besar untuk penyimpanan lokal'
+      },
+      en: {
+        nav_profil: 'Profile',
+        nav_pengalaman: 'Experience',
+        nav_karya: 'Works',
+        nav_kontak: 'Contact',
+        hero_role: 'Management Organizational Administration & Publication Specialist',
+        upload_photo_btn: 'Change Profile Photo',
+        upload_logo_btn: 'Change Logo',
+        about_eyebrow: 'ABOUT ME',
+        about_bio: 'Educational Management student at Jakarta State University with academic interests in Office Management, Organizational Management, and Human Resource Management. Experienced in coordinating organizational programs, drafting organizational agreements, overseeing committee operations, and liaising with external organizations. Skilled in organizational administration, program coordination and evaluation, institutional communication, and event documentation.',
+        edu_uni: 'Jakarta State University - Jakarta, Indonesia',
+        edu_gpa: 'GPA 3,89/4,00',
+        edu_detail: 'Educational Management, Faculty of Education • September 2024 – Present',
+        skill_heading: 'Hard Skill & Tools',
+        tools_subtitle: 'TOOLS & SOFTWARE',
+        tool_word_sub: 'Documents & Correspondence',
+        tool_excel_sub: 'Spreadsheets & Data',
+        tool_ppt_sub: 'Presentations & Decks',
+        tool_gws_sub: 'Collaboration & Cloud Docs',
+        tool_canva_sub: 'Graphic Design & Assets',
+        tool_capcut_sub: 'Video Editing',
+        tool_vn_sub: 'Short-Form Video Editing',
+        tool_vscode_sub: 'Files & Code Workspace',
+        interest_heading: 'Interest',
+        soft_skills_label: 'SOFT SKILLS',
+        ss_1: 'Administrative Coordination',
+        ss_2: 'Organizational and Time Management',
+        ss_3: 'Effective Communication',
+        ss_4: 'Attention to Detail',
+        ss_5: 'Leadership and Team Coordination',
+        ss_6: 'Problem Solving',
+        ss_7: 'Adaptability',
+        exp_eyebrow: 'EXPERIENCE',
+        exp_dpm_sub: 'Interests & Talents, PR & Media, Events',
+        exp_dpm_period: 'Jan 2025 – Feb 2026',
+        exp_kpu_sub: 'PR, Publication & Documentation',
+        exp_kpu_period: 'Jul – Dec 2025',
+        exp_expo_sub: 'PR, Publication & Documentation',
+        exp_expo_period: 'Sep – Dec 2024',
+        exp_ai_sub: 'AI module training',
+        exp_ai_period: 'Dec 2025',
+        exp_akad_badge_sub: '& Curriculum',
+        exp_akad_title: 'DPR RI Visit & Curriculum Study',
+        exp_akad_sub: 'Legislation & Curriculum Development',
+        exp_akad_period: '2025',
+        works_eyebrow: 'WORKS',
+        f1_peek_tag: 'GENERAL ASSEMBLY',
+        f1_peek_title: 'Rundown & Presidium',
+        f1_peek_right_tag: 'PROPOSAL',
+        cat_admin_title: 'Administration & Governance',
+        f2_peek_count: '≥21 Posts',
+        f2_peek_sub: 'Feed, Reels & Live Report',
+        f2_peek_right: '10+ Digital Content',
+        f2_peek_right_sub: 'Reels & Posters',
+        cat_pr_title: 'Public Relations & Social Media',
+        f3_peek_left: 'Event Mascots',
+        f3_peek_center_title: 'Event Mascot & Visual Kit',
+        f3_peek_center_sub: 'Banners & Posters',
+        f3_peek_right_tag: 'DOCUMENTATION',
+        f3_peek_right_title: 'Photo & Video Coverage',
+        cat_visual_title: 'Visual Identity & Documentation',
+        tab_admin: 'Administration & Governance',
+        tab_pr: 'PR & Social Media',
+        tab_visual: 'Visual Identity & Docs',
+        contact_eyebrow: 'CONTACT',
+        contact_heading: "Let's work together",
+        contact_sub: 'Open to professional growth opportunities through internships, employment, organizational collaborations, and event management involvement.',
+        btn_copy: 'Copy',
+        loc_label: 'LOCATION',
+        btn_back: 'Back to Portfolio',
+        copied_msg: 'Copied',
+        toast_dark_on: 'Dark Mode enabled',
+        toast_dark_off: 'Light Mode enabled',
+        toast_photo_ok: 'Profile photo updated',
+        toast_logo_ok: 'University logo updated',
+        toast_work_ok: 'Work image added',
+        toast_storage_warn: 'Image is too large for browser storage'
+      }
+    };
+
+    // ==========================================
+    // PERSISTENCE HELPERS (LOCALSTORAGE)
+    // ==========================================
+    function safeSetLocalStorage(key, value) {
+      try {
+        localStorage.setItem(key, value);
+        return true;
+      } catch (err) {
+        showToast(i18n[currentLang].toast_storage_warn);
+        return false;
+      }
+    }
+
+    function restoreSavedImages() {
+      try {
+        const savedAvatar = localStorage.getItem(STORAGE_KEYS.profilePhoto);
+        if (savedAvatar) {
+          const img = document.getElementById('profile-photo-img');
+          const svg = document.getElementById('profile-illustrated-svg');
+          if (img && svg) {
+            img.src = savedAvatar;
+            img.classList.remove('hidden');
+            svg.classList.add('hidden');
+          }
+        }
+
+        const savedLogo = localStorage.getItem(STORAGE_KEYS.unjLogo);
+        if (savedLogo) {
+          const logoImg = document.getElementById('unj-logo-img');
+          const logoSvg = document.getElementById('unj-logo-svg');
+          if (logoImg && logoSvg) {
+            logoImg.src = savedLogo;
+            logoImg.classList.remove('hidden');
+            logoSvg.classList.add('hidden');
+          }
+        }
+
+        const savedWorks = localStorage.getItem(STORAGE_KEYS.worksGallery);
+        if (savedWorks) {
+          const parsed = JSON.parse(savedWorks);
+          ['admin', 'pr', 'visual'].forEach(cat => {
+            if (Array.isArray(parsed[cat]) && parsed[cat].length >= 2) {
+              categoryWorksImages[cat] = parsed[cat];
+            }
+          });
+        }
+      } catch (_) {}
+    }
+
+    function saveWorksGalleryToStorage() {
+      safeSetLocalStorage(STORAGE_KEYS.worksGallery, JSON.stringify(categoryWorksImages));
+    }
+
+    function showMainView() {
+      currentCategory = null;
+      const detailView = document.getElementById('category-detail-view');
+      const mainView = document.getElementById('main-portfolio-view');
+      if (detailView) detailView.classList.add('hidden');
+      if (mainView) mainView.classList.remove('hidden');
+    }
+
+    function navigateSection(sectionId) {
+      if (currentCategory) {
+        showMainView();
+      }
+      setTimeout(() => {
+        const target = document.getElementById(sectionId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 20);
+    }
+
+    function updateCategoryTabStyles(activeCat) {
+      const map = {
+        admin: 'bg-[#6E56CF] text-white shadow-sm',
+        pr: 'bg-[#EA825C] text-white shadow-sm',
+        visual: 'bg-[#5B8DEF] text-white shadow-sm'
+      };
+      ['admin', 'pr', 'visual'].forEach(key => {
+        const tab = document.getElementById('tab-cat-' + key);
+        if (!tab) return;
+        const baseClass = 'cat-switch-pill px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ';
+        if (key === activeCat) {
+          tab.className = baseClass + map[key];
+        } else {
+          tab.className = baseClass + 'bg-white/95 dark:bg-[#221D3A] text-[#5E5773] dark:text-[#C5BEDD] border border-[#DDD4F8] dark:border-[#352F54] hover:bg-[#F3EFFD] dark:hover:bg-[#2B2447]';
+        }
+      });
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'id';
+      document.documentElement.setAttribute('lang', currentLang);
+
+      const switcher = document.getElementById('lang-switcher');
+      if (switcher) {
+        switcher.setAttribute('data-active-lang', currentLang);
+      }
+
+      const btnId = document.getElementById('btn-lang-id');
+      const btnEn = document.getElementById('btn-lang-en');
+      if (btnId) btnId.setAttribute('aria-pressed', String(currentLang === 'id'));
+      if (btnEn) btnEn.setAttribute('aria-pressed', String(currentLang === 'en'));
+
+      const heroWord = document.getElementById('hero-display-word');
+      if (heroWord) {
+        heroWord.textContent = 'PORTFOLIO';
+      }
+
+      const dict = i18n[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (key && dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+
+      const bioEl = document.getElementById('about-bio-text');
+      if (bioEl) {
+        bioEl.style.textAlign = 'justify';
+      }
+
+      syncInterestPillsLanguage();
+
+      if (currentCategory) {
+        renderCategoryDetail(currentCategory);
+      }
+    }
+
+    function syncInterestPillsLanguage() {
+      const map = interestLabels[currentLang] || interestLabels.id;
+      document.querySelectorAll('.interest-pill[data-interest-key]').forEach(pill => {
+        const key = pill.getAttribute('data-interest-key');
+        if (key && map[key]) {
+          pill.textContent = map[key];
+        }
+      });
+    }
+
+    // ==========================================
+    // 2. LIGHT / DARK THEME TOGGLE
+    // ==========================================
+    let isDarkMode = false;
+
+    function applyTheme(dark, notify = false) {
+      isDarkMode = Boolean(dark);
+      const root = document.documentElement;
+      root.classList.toggle('dark', isDarkMode);
+      root.setAttribute('data-theme', isDarkMode ? 'dark' : 'light');
+
+      const moonIcon = document.getElementById('icon-moon');
+      const sunIcon = document.getElementById('icon-sun');
+      if (moonIcon) moonIcon.classList.toggle('hidden', isDarkMode);
+      if (sunIcon) sunIcon.classList.toggle('hidden', !isDarkMode);
+
+      const themeBtn = document.getElementById('btn-theme-toggle');
+      if (themeBtn) themeBtn.setAttribute('aria-pressed', String(isDarkMode));
+
+      if (notify) {
+        const dict = i18n[currentLang];
+        showToast(isDarkMode ? dict.toast_dark_on : dict.toast_dark_off);
+      }
+    }
+
+    const btnLangId = document.getElementById('btn-lang-id');
+    const btnLangEn = document.getElementById('btn-lang-en');
+    const btnThemeToggle = document.getElementById('btn-theme-toggle');
+
+    if (btnLangId) {
+      btnLangId.addEventListener('click', () => applyLanguage('id'));
+    }
+    if (btnLangEn) {
+      btnLangEn.addEventListener('click', () => applyLanguage('en'));
+    }
+    if (btnThemeToggle) {
+      btnThemeToggle.addEventListener('click', () => applyTheme(!isDarkMode, true));
+    }
+
+    applyTheme(false, false);
+    applyLanguage('id');
+
+    // ==========================================
+    // 3. PROFILE PHOTO & UNJ LOGO UPLOAD
+    // ==========================================
+    function handleAvatarUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        const img = document.getElementById('profile-photo-img');
+        const svg = document.getElementById('profile-illustrated-svg');
+        img.src = dataUrl;
+        img.classList.remove('hidden');
+        svg.classList.add('hidden');
+        safeSetLocalStorage(STORAGE_KEYS.profilePhoto, dataUrl);
+        showToast(i18n[currentLang].toast_photo_ok);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleUnjLogoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        const img = document.getElementById('unj-logo-img');
+        const svg = document.getElementById('unj-logo-svg');
+        img.src = dataUrl;
+        img.classList.remove('hidden');
+        svg.classList.add('hidden');
+        safeSetLocalStorage(STORAGE_KEYS.unjLogo, dataUrl);
+        showToast(i18n[currentLang].toast_logo_ok);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ==========================================
+    // 4. INTEREST PILL SKILL HIGHLIGHT
+    // ==========================================
+    function selectInterest(btn, interestName) {
+      activeInterestKey = interestName;
+      document.querySelectorAll('.interest-pill').forEach(pill => {
+        pill.className = 'interest-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#FFEDE4] dark:bg-[#38252B] text-[#9A4223] dark:text-[#FFB195] hover:bg-[#FFE0D1] transition-all';
+      });
+      btn.className = 'interest-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#6E56CF] text-white shadow-sm transition-all';
+
+      document.querySelectorAll('.skill-tile').forEach(tile => {
+        const tags = tile.getAttribute('data-skill-tags') || '';
+        if (tags.includes(interestName)) {
+          tile.classList.remove('opacity-40', 'scale-95');
+          tile.classList.add('scale-105');
+        } else {
+          tile.classList.add('opacity-40', 'scale-95');
+          tile.classList.remove('scale-105');
+        }
+      });
+    }
+
+    // ==========================================
+    // 5. EXPERIENCE CAROUSEL & MODAL
+    // ==========================================
+    function scrollExpCarousel(dir) {
+      const track = document.getElementById('exp-carousel-track');
+      track.scrollBy({ left: dir * 280, behavior: 'smooth' });
+    }
+
+    const experienceDetails = {
+      dpm: {
+        badgeID: 'Jan 2025 – Feb 2026',
+        badgeEN: 'Jan 2025 – Feb 2026',
+        titleID: 'Dewan Perwakilan Mahasiswa (DPM) MP FIP UNJ',
+        titleEN: 'Student Representative Council (DPM) MP FIP UNJ',
+        roles: {
+          id: [
+            {
+              name: 'Staff Divisi Minat dan Bakat',
+              points: [
+                'Menyusun Nota Kesepahaman (MoU) untuk meresmikan perjanjian program antara Komisi Minat dan Bakat dengan HIMA MP.',
+                'Memonitor program organisasi dari tahap perencanaan hingga pelaksanaan agar selaras dengan komitmen dan tujuan.',
+                'Mengevaluasi kinerja program melalui pengawasan langsung dan survei umpan balik peserta serta pengurus HIMA MP.'
+              ]
+            },
+            {
+              name: 'Staff Humas, Publikasi, dan Dokumentasi',
+              points: [
+                'Memproduksi ≥10 konten digital (desain grafis & video edit) untuk mendukung komunikasi organisasi.',
+                'Mengelola konten media sosial dan mengembangkan materi publikasi program, kegiatan, serta pengumuman.',
+                'Menjalin komunikasi dengan organisasi eksternal untuk membangun kemitraan dan kolaborasi.',
+                'Mendokumentasikan kegiatan organisasi melalui fotografi dan videografi sebagai arsip kelembagaan.'
+              ]
+            },
+            {
+              name: 'Staff Divisi Acara',
+              points: [
+                'Memimpin kepanitiaan Anjangsana, mengawasi perencanaan acara, pembagian tugas, koordinasi panitia, dan evaluasi pasca-acara.',
+                'Menyusun rundown acara kolaborasi Sidang Umum 2025/2026 antara DPM dan HIMA MP.',
+                'Memimpin jalannya Sidang Umum (Presidium), memfasilitasi jalannya persidangan, dan menjaga ketertiban tata tertib sidang.'
+              ]
+            }
+          ],
+          en: [
+            {
+              name: 'Staff of the Division on Interests and Talents',
+              points: [
+                'Drafted a Memorandum of Understanding (MoU) to formalize program agreements between the Interests and Talents Commission and assigned HIMA MP organizations.',
+                'Monitored organizational programs from planning through implementation, ensuring alignment with agreed commitments and program objectives.',
+                'Evaluated program performance through direct oversight and feedback surveys distributed to event participants and HIMA MP board members.'
+              ]
+            },
+            {
+              name: 'Staff of Public Relations, Publication, and Documentation',
+              points: [
+                'Produced ≥10 digital content pieces, including graphic designs and edited videos, to support organizational communication.',
+                'Managed social media content and developed publication materials to communicate organizational programs, activities, and announcements.',
+                'Liaised with external organizations to establish communication channels and coordinate potential collaborations.',
+                'Documented organizational activities through photography and videography for institutional records and publication purposes.'
+              ]
+            },
+            {
+              name: 'Staff of the Event Division',
+              points: [
+                'Led the organizing committee for Angjangsana, overseeing event planning, task delegation, committee coordination, and post-event evaluation.',
+                'Prepared the event rundown for the 2025/2026 Student Assembly collaboration between DPM and HIMA MP.',
+                'Presided over the Student Assembly (Sidang Umum), facilitating proceedings, managing speakers turns, and maintaining order in accordance with meeting procedures.'
+              ]
+            }
+          ]
+        }
+      },
+      kpu: {
+        badgeID: 'Jul – Des 2025',
+        badgeEN: 'Jul – Dec 2025',
+        titleID: 'Komisi Pemilihan Umum (KPU) MP FIP UNJ',
+        titleEN: 'General Election Commission (KPU) MP FIP UNJ',
+        roles: {
+          id: [
+            {
+              name: 'Staff Humas, Publikasi, dan Dokumentasi',
+              points: [
+                'Memproduksi ≥8 materi publikasi digital, meliputi unggahan Instagram, poster rekrutmen, grafis hitung mundur, banner acara, dan pengumuman visual.',
+                'Menyusun siaran pers dan konten informatif untuk komunikasi pemilihan.',
+                'Mendokumentasikan kegiatan pemilihan melalui fotografi dan videografi, serta membuat live report untuk dialog kandidat, pemungutan suara, dan pengumuman hasil.'
+              ]
+            }
+          ],
+          en: [
+            {
+              name: 'Staff of Public Relations, Publication, and Documentation',
+              points: [
+                'Produced ≥8 digital publication materials, including Instagram posts, recruitment posters, countdown posts, event banners, and visual announcements.',
+                'Prepared press releases and informational content for election communications.',
+                'Documented election activities through photography and videography, producing live reports and publication materials for candidate dialogues, voting activities, and election result announcements.'
+              ]
+            }
+          ]
+        }
+      },
+      mpexpo: {
+        badgeID: 'Sep – Des 2024',
+        badgeEN: 'Sep – Dec 2024',
+        titleID: 'MP EXPO — HIMA MP UNJ',
+        titleEN: 'MP EXPO — HIMA MP UNJ',
+        roles: {
+          id: [
+            {
+              name: 'Staff Humas, Publikasi, dan Dokumentasi',
+              points: [
+                'Merancang maskot acara dan aset visual utama untuk membentuk identitas visual acara.',
+                'Membuat ≥3 unggahan feed Instagram dan Reels untuk menginformasikan dan mempromosikan kegiatan terjadwal.',
+                'Mengelola akun Instagram MP EXPO dan mengoordinasikan komunikasi media sosial sepanjang acara.',
+                'Menyusun proposal sponsorship, mendesain poster promosi, membuat live report acara, serta mendokumentasikan kegiatan melalui fotografi dan videografi.'
+              ]
+            }
+          ],
+          en: [
+            {
+              name: 'Staff of Public Relations, Publication, and Documentation',
+              points: [
+                'Designed event mascots and key visual assets to establish the event visual identity.',
+                'Created ≥3 Instagram feed posts and Reels to communicate event information and promote scheduled activities.',
+                'Managed the MP EXPO Instagram account and coordinated social media communications throughout the event.',
+                'Developed sponsorship proposals, designed promotional posters, produced live event reports, and documented activities through photography and videography.'
+              ]
+            }
+          ]
+        }
+      },
+      aiready: {
+        badgeID: 'Des 2025',
+        badgeEN: 'Dec 2025',
+        titleID: 'AI Ready ASEAN — Pelatihan Kecerdasan Buatan',
+        titleEN: 'AI Ready ASEAN — AI Learning Program',
+        roles: {
+          id: [
+            {
+              name: 'Peserta Pelatihan Modul AI',
+              points: [
+                'Menyelesaikan modul pembelajaran AI, membangun pengetahuan dasar dan pemahaman praktis penerapan kecerdasan buatan.'
+              ]
+            }
+          ],
+          en: [
+            {
+              name: 'AI Module Trainee',
+              points: [
+                'Completed AI learning modules, developing foundational knowledge and practical understanding of artificial intelligence applications.'
+              ]
+            }
+          ]
+        }
+      },
+      akademik: {
+        badgeID: '2025',
+        badgeEN: '2025',
+        titleID: 'Observasi Kurikulum & Visitasi DPR RI',
+        titleEN: 'Curriculum Observation & DPR RI Visit',
+        roles: {
+          id: [
+            {
+              name: 'Manajemen Kelembagaan & Observasi Akademik',
+              points: [
+                'Menilai perkembangan peserta didik melalui observasi dan survei untuk mengidentifikasi karakteristik serta kemajuan belajar.',
+                'Mengobservasi diskusi kolaboratif tim pengembang kurikulum mengenai prinsip perumusan, tahapan pengembangan, dan prosedur teknis kurikulum.',
+                'Memperoleh wawasan fungsi legislasi Indonesia dan peran komisi parlemen melalui kunjungan akademik dan seminar di Dewan Perwakilan Rakyat Republik Indonesia (DPR RI).'
+              ]
+            }
+          ],
+          en: [
+            {
+              name: 'Institutional & Academic Observation',
+              points: [
+                'Assessed student development through observation and surveys to identify learner characteristics and academic progress.',
+                'Observed collaborative discussions among curriculum developers regarding curriculum formulation principles, development stages, and technical procedures.',
+                'Gained insights into Indonesian legislative functions and parliamentary commission roles through an academic visit and seminar at the House of Representatives (DPR RI).'
+              ]
+            }
+          ]
+        }
+      }
+    };
+
+    function openExperienceModal(key) {
+      const data = experienceDetails[key];
+      if (!data) return;
+      const isID = currentLang === 'id';
+      const roles = data.roles[currentLang];
+      document.getElementById('exp-modal-body').innerHTML = `
+        <span class="inline-block px-3 py-1 rounded-full bg-[#F3EFFD] dark:bg-[#2B2447] text-[#6E56CF] dark:text-[#C5B6FF] text-xs font-extrabold">${isID ? data.badgeID : data.badgeEN}</span>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-[#221C35] dark:text-[#F5F2FF] pr-8">${isID ? data.titleID : data.titleEN}</h3>
+        <div class="space-y-4 max-h-[60vh] overflow-y-auto pr-2">
+          ${roles.map(r => `
+            <div class="p-5 sm:p-6 rounded-2xl bg-[#FCFBFF] dark:bg-[#151226] border border-[#DDD4F8] dark:border-[#2C2647] space-y-3">
+              <h4 class="font-extrabold text-sm text-[#6E56CF] dark:text-[#C0B0FF]">${r.name}</h4>
+              <ul class="cv-bullet-list text-xs sm:text-sm text-[#5E5773] dark:text-[#C5BEDD] leading-relaxed">
+                ${r.points.map(p => `<li>${p}</li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      const modal = document.getElementById('exp-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeExperienceModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      const modal = document.getElementById('exp-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==========================================
+    // 6. UNIFIED CLICK-TO-UPLOAD KARYA GALLERY
+    // ==========================================
+    const categoryMeta = {
+      admin: {
+        accentColor: '#6E56CF',
+        badgeBg: 'bg-[#F3EFFD] dark:bg-[#2B2447] text-[#6E56CF] dark:text-[#C0B0FF]',
+        btnBg: 'bg-[#6E56CF] hover:bg-[#533EB2] text-white',
+        eyebrowID: 'KARYA',
+        eyebrowEN: 'WORKS',
+        titleID: 'Administrasi & Tata Kelola',
+        titleEN: 'Administration & Governance',
+        slotTitleID: ['Dokumen MoU / Perjanjian Kerja Sama', 'Rundown Acara & Tata Persidangan'],
+        slotTitleEN: ['MoU / Cooperation Agreement Document', 'Event Rundown & Assembly Governance']
+      },
+      pr: {
+        accentColor: '#EA825C',
+        badgeBg: 'bg-[#FFF3ED] dark:bg-[#38252B] text-[#D4663F] dark:text-[#FF9C78]',
+        btnBg: 'bg-[#EA825C] hover:bg-[#D4663F] text-white',
+        eyebrowID: 'KARYA',
+        eyebrowEN: 'WORKS',
+        titleID: 'Humas & Media Sosial',
+        titleEN: 'Public Relations & Social Media',
+        slotTitleID: [
+          'Publikasi Humas & Media Sosial — 01',
+          'Publikasi Humas & Media Sosial — 02',
+          'Publikasi Humas & Media Sosial — 03',
+          'Publikasi Humas & Media Sosial — 04',
+          'Publikasi Humas & Media Sosial — 05',
+          'Publikasi Humas & Media Sosial — 06',
+          'Publikasi Humas & Media Sosial — 07',
+          'Publikasi Humas & Media Sosial — 08',
+          'Publikasi Humas & Media Sosial — 09',
+          'Publikasi Humas & Media Sosial — 10',
+          'Publikasi Humas & Media Sosial — 11',
+          'Publikasi Humas & Media Sosial — 12',
+          'Publikasi Humas & Media Sosial — 13'
+        ],
+        slotTitleEN: [
+          'PR & Social Media Publication — 01',
+          'PR & Social Media Publication — 02',
+          'PR & Social Media Publication — 03',
+          'PR & Social Media Publication — 04',
+          'PR & Social Media Publication — 05',
+          'PR & Social Media Publication — 06',
+          'PR & Social Media Publication — 07',
+          'PR & Social Media Publication — 08',
+          'PR & Social Media Publication — 09',
+          'PR & Social Media Publication — 10',
+          'PR & Social Media Publication — 11',
+          'PR & Social Media Publication — 12',
+          'PR & Social Media Publication — 13'
+        ]
+      },
+      visual: {
+        accentColor: '#5B8DEF',
+        badgeBg: 'bg-[#EEF4FF] dark:bg-[#1E2B4A] text-[#4372D1] dark:text-[#98B9FF]',
+        btnBg: 'bg-[#5B8DEF] hover:bg-[#4372D1] text-white',
+        eyebrowID: 'KARYA',
+        eyebrowEN: 'WORKS',
+        titleID: 'Identitas Visual & Dokumentasi',
+        titleEN: 'Visual Identity & Documentation',
+        slotTitleID: ['Desain Maskot & Key Visual Acara', 'Dokumentasi Foto & Video Kegiatan'],
+        slotTitleEN: ['Event Mascot & Key Visual Design', 'Activity Photo & Video Documentation']
+      }
+    };
+
+    function openCategoryDetail(catKey) {
+      currentCategory = catKey;
+      const mainView = document.getElementById('main-portfolio-view');
+      const detailView = document.getElementById('category-detail-view');
+      if (mainView) mainView.classList.add('hidden');
+      if (detailView) detailView.classList.remove('hidden');
+      updateCategoryTabStyles(catKey);
+      renderCategoryDetail(catKey);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderReadOnlyStackCard(catKey, idx, isFront) {
+      const isID = currentLang === 'id';
+      const meta = categoryMeta[catKey];
+      const imgUrl = categoryWorksImages[catKey][idx];
+      const label = isID ? meta.slotTitleID[idx] : meta.slotTitleEN[idx];
+      const slotClass = isFront ? 'diag-slot-front' : 'diag-slot-back';
+
+      return `
+        <div
+          role="button"
+          tabindex="0"
+          data-stack-cat="${catKey}"
+          data-stack-idx="${idx}"
+          data-stack-front="${isFront ? '1' : '0'}"
+          title="${isFront ? label : (isID ? 'Klik untuk melihat ke depan' : 'Click to bring to front')}"
+          class="diag-doc-card ${slotClass} group"
+        >
+          <div class="relative w-full aspect-[4/5] bg-white dark:bg-[#151226] overflow-hidden">
+            <img
+              src="${imgUrl}"
+              alt="${label}"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden w-full h-full bg-gradient-to-br from-[#FCFBFF] via-[#F5F1FF] to-[#FFF5F0] dark:from-[#1D1833] dark:via-[#231D3E] dark:to-[#2B1F2A] p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-2">
+              <p class="text-xs sm:text-sm font-extrabold text-[#221C35] dark:text-[#F5F2FF] leading-snug">
+                ${label}
+              </p>
+              <p class="text-[11px] font-mono text-[#6E56CF] dark:text-[#C5B6FF]">
+                ${imgUrl}
+              </p>
+            </div>
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#221C35]/80 via-[#221C35]/35 to-transparent text-white">
+              <p class="text-xs sm:text-sm font-extrabold leading-snug drop-shadow-sm">
+                ${label}
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPrCollageCard(idx, isFocused) {
+      const isID = currentLang === 'id';
+      const meta = categoryMeta.pr;
+      const imgUrl = categoryWorksImages.pr[idx];
+      const label = isID ? meta.slotTitleID[idx] : meta.slotTitleEN[idx];
+      const numBadge = String(idx + 1).padStart(2, '0');
+
+      return `
+        <div
+          role="button"
+          tabindex="0"
+          data-pr-collage-idx="${idx}"
+          title="${label}"
+          class="pr-collage-tile ${isFocused ? 'is-focused' : ''} group"
+        >
+          <div class="relative w-full aspect-[4/5] bg-white dark:bg-[#151226] overflow-hidden">
+            <span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-[#221C35]/80 text-white text-[10px] font-extrabold tracking-wider backdrop-blur-sm">
+              #${numBadge}
+            </span>
+            <img
+              src="${imgUrl}"
+              alt="${label}"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden w-full h-full bg-gradient-to-br from-[#FFF8F4] via-[#FFEDE4] to-[#F5F1FF] dark:from-[#261A24] dark:via-[#2E1F28] dark:to-[#1E1933] p-4 flex flex-col items-center justify-center text-center gap-1.5">
+              <p class="text-xs font-extrabold text-[#221C35] dark:text-[#F5F2FF] leading-snug">
+                ${label}
+              </p>
+              <p class="text-[10px] font-mono text-[#D4663F] dark:text-[#FF9C78] break-all">
+                ${imgUrl}
+              </p>
+            </div>
+            <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#221C35]/85 via-[#221C35]/40 to-transparent text-white">
+              <p class="text-[11px] font-extrabold leading-snug drop-shadow-sm">
+                ${label}
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCategoryDetail(catKey) {
+      const container = document.getElementById('category-detail-content');
+      const isID = currentLang === 'id';
+      const meta = categoryMeta[catKey];
+
+      if (catKey === 'pr') {
+        const focusedIdx = Number.isInteger(categoryFrontIndex.pr) ? categoryFrontIndex.pr : 0;
+        const cardsHtml = categoryWorksImages.pr
+          .map((_, idx) => renderPrCollageCard(idx, idx === focusedIdx))
+          .join('');
+
+        container.innerHTML = `
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="inline-flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${meta.accentColor};"></span>
+                <span class="text-xs font-extrabold tracking-widest uppercase" style="color: ${meta.accentColor};">
+                  ${isID ? meta.eyebrowID : meta.eyebrowEN} • 13 KARYA
+                </span>
+              </div>
+              <h1 class="text-3xl sm:text-5xl font-extrabold text-[#221C35] dark:text-[#F5F2FF] tracking-tight">
+                ${isID ? meta.titleID : meta.titleEN}
+              </h1>
+            </div>
+          </div>
+
+          <!-- 13-Item Diagonal Collage Showcase (Read-Only) -->
+          <div class="surface-card rounded-[32px] shadow-card p-5 sm:p-8 lg:p-10">
+            <div class="pr-collage-wall">
+              ${cardsHtml}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const frontIdx = categoryFrontIndex[catKey] === 1 ? 1 : 0;
+      const backIdx = frontIdx === 0 ? 1 : 0;
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="inline-flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${meta.accentColor};"></span>
+              <span class="text-xs font-extrabold tracking-widest uppercase" style="color: ${meta.accentColor};">
+                ${isID ? meta.eyebrowID : meta.eyebrowEN}
+              </span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-[#221C35] dark:text-[#F5F2FF] tracking-tight">
+              ${isID ? meta.titleID : meta.titleEN}
+            </h1>
+          </div>
+        </div>
+
+        <!-- Diagonal Stacked Motion Image Showcase (Read-Only) -->
+        <div class="surface-card rounded-[32px] shadow-card p-5 sm:p-8 lg:p-10">
+          <div class="diag-stack-stage">
+            ${renderReadOnlyStackCard(catKey, backIdx, false)}
+            ${renderReadOnlyStackCard(catKey, frontIdx, true)}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 7. CLIPBOARD COPY & TOAST
+    // ==========================================
+    function copyToClipboard(text, btnEl) {
+      const fallbackCopy = () => {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+        } catch (_) {}
+        document.body.removeChild(textarea);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+
+      const labelSpan = btnEl.querySelector('span');
+      const originalText = labelSpan ? labelSpan.innerText : btnEl.innerText;
+      if (labelSpan) {
+        labelSpan.innerText = `${i18n[currentLang].copied_msg} ✓`;
+      }
+      showToast(`${text} — ${i18n[currentLang].copied_msg}`);
+
+      setTimeout(() => {
+        if (labelSpan) {
+          labelSpan.innerText = originalText;
+        }
+      }, 1700);
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast-banner');
+      document.getElementById('toast-text').innerText = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2200);
+    }
+
+    function openWorkLightbox(imgUrl, label) {
+      const modal = document.getElementById('work-lightbox-modal');
+      const img = document.getElementById('work-lightbox-img');
+      const cap = document.getElementById('work-lightbox-caption');
+      if (!modal || !img || !cap) return;
+      img.src = imgUrl;
+      img.alt = label;
+      cap.textContent = label;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeWorkLightbox(e) {
+      if (e && e.target !== e.currentTarget) return;
+      const modal = document.getElementById('work-lightbox-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Event delegation for diagonal motion card switching & 13-item PR collage preview (Read-Only)
+    document.addEventListener('click', function (event) {
+      const prCard = event.target.closest('[data-pr-collage-idx]');
+      if (prCard) {
+        event.preventDefault();
+        const idx = Number(prCard.getAttribute('data-pr-collage-idx'));
+        categoryFrontIndex.pr = idx;
+        renderCategoryDetail('pr');
+        const isID = currentLang === 'id';
+        const label = isID ? categoryMeta.pr.slotTitleID[idx] : categoryMeta.pr.slotTitleEN[idx];
+        openWorkLightbox(categoryWorksImages.pr[idx], label);
+        return;
+      }
+
+      const stackCard = event.target.closest('[data-stack-cat]');
+      if (stackCard) {
+        event.preventDefault();
+        const cat = stackCard.getAttribute('data-stack-cat');
+        const idx = Number(stackCard.getAttribute('data-stack-idx'));
+        const isFront = stackCard.getAttribute('data-stack-front') === '1';
+
+        if (!isFront) {
+          categoryFrontIndex[cat] = idx;
+          renderCategoryDetail(cat);
+        } else {
+          const isID = currentLang === 'id';
+          const label = isID ? categoryMeta[cat].slotTitleID[idx] : categoryMeta[cat].slotTitleEN[idx];
+          openWorkLightbox(categoryWorksImages[cat][idx], label);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
